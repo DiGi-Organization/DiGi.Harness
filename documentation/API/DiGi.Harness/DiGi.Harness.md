@@ -715,7 +715,9 @@ True when the provider can be called\.
 
 ## Query\.Operation\(this JsonObject, string, string\) Method
 
-Finds one operation of an OpenAPI document by method and request path, with its schemas resolved two levels deep\.
+Finds one operation of an OpenAPI document by method and request path, with its schemas resolved however deep \([Resolved\(this JsonNode, JsonObject\)](DiGi.Harness.md#DiGi.Harness.Query.Resolved(thisSystem.Text.Json.Nodes.JsonNode,System.Text.Json.Nodes.JsonObject) 'DiGi\.Harness\.Query\.Resolved\(this System\.Text\.Json\.Nodes\.JsonNode, System\.Text\.Json\.Nodes\.JsonObject\)')\)\.
+
+Every schema is written out the first time it appears, under its `title`; a repeat or a self-reference stays a `$ref` to it. A filter body needs four levels (parameter → `FilterGroup` → `FilterCondition` → `FilterOperator`): resolved two levels deep, `FilterCondition` stayed a bare reference and a model guessed its member names.
 
 ```csharp
 public static System.Text.Json.Nodes.JsonObject? Operation(this System.Text.Json.Nodes.JsonObject? swagger, string? method, string? path);
@@ -807,6 +809,35 @@ The provider name, or null for [DefaultProviderName](DiGi.Harness.Classes.md#DiG
 #### Returns
 [ProviderConfiguration](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ProviderConfiguration 'DiGi\.Harness\.Classes\.ProviderConfiguration')  
 The usable provider, or null when none matches\.
+
+<a name='DiGi.Harness.Query.Resolved(thisSystem.Text.Json.Nodes.JsonNode,System.Text.Json.Nodes.JsonObject)'></a>
+
+## Query\.Resolved\(this JsonNode, JsonObject\) Method
+
+Copies a JSON node from an OpenAPI document with every local `$ref` \(`#/components/...`\) expanded the first time it appears, however deep, and named by a `title` member \(the last segment of the reference\) unless it has one\.
+
+A later reference to the same component - a repeat, or a self-reference such as `FilterGroup.filterGroups` - stays as `{"$ref": ...}`, pointing at the copy titled with that name earlier in the result: the result is finite and holds each component once. A reference that cannot be resolved stays as it is; `example` and `examples` members are dropped to keep the result short.
+
+```csharp
+public static System.Text.Json.Nodes.JsonNode? Resolved(this System.Text.Json.Nodes.JsonNode? jsonNode, System.Text.Json.Nodes.JsonObject? swagger);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Query.Resolved(thisSystem.Text.Json.Nodes.JsonNode,System.Text.Json.Nodes.JsonObject).jsonNode'></a>
+
+`jsonNode` [System\.Text\.Json\.Nodes\.JsonNode](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonnode 'System\.Text\.Json\.Nodes\.JsonNode')
+
+The node to copy\.
+
+<a name='DiGi.Harness.Query.Resolved(thisSystem.Text.Json.Nodes.JsonNode,System.Text.Json.Nodes.JsonObject).swagger'></a>
+
+`swagger` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The OpenAPI document the references point into\.
+
+#### Returns
+[System\.Text\.Json\.Nodes\.JsonNode](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonnode 'System\.Text\.Json\.Nodes\.JsonNode')  
+The copied node with references resolved, or null when [jsonNode](DiGi.Harness.md#DiGi.Harness.Query.Resolved(thisSystem.Text.Json.Nodes.JsonNode,System.Text.Json.Nodes.JsonObject).jsonNode 'DiGi\.Harness\.Query\.Resolved\(this System\.Text\.Json\.Nodes\.JsonNode, System\.Text\.Json\.Nodes\.JsonObject\)\.jsonNode') is null\.
 
 <a name='DiGi.Harness.Query.Resolved(thisSystem.Text.Json.Nodes.JsonNode,System.Text.Json.Nodes.JsonObject,int)'></a>
 

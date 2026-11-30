@@ -5,7 +5,8 @@ namespace DiGi.Harness
     public static partial class Query
     {
         /// <summary>
-        /// Finds one operation of an OpenAPI document by method and request path, with its schemas resolved two levels deep.
+        /// Finds one operation of an OpenAPI document by method and request path, with its schemas resolved however deep (<see cref="Resolved(JsonNode?, JsonObject?)"/>).
+        /// <para>Every schema is written out the first time it appears, under its <c>title</c>; a repeat or a self-reference stays a <c>$ref</c> to it. A filter body needs four levels (parameter → <c>FilterGroup</c> → <c>FilterCondition</c> → <c>FilterOperator</c>): resolved two levels deep, <c>FilterCondition</c> stayed a bare reference and a model guessed its member names.</para>
         /// </summary>
         /// <param name="swagger">The OpenAPI document.</param>
         /// <param name="method">The HTTP method, any case.</param>
@@ -31,7 +32,7 @@ namespace DiGi.Harness
                 ["path"] = pathTemplate,
             };
 
-            if (Resolved(jsonObject_Operation, swagger, 2) is JsonObject jsonObject_Resolved)
+            if (Resolved(jsonObject_Operation, swagger) is JsonObject jsonObject_Resolved)
             {
                 foreach (System.Collections.Generic.KeyValuePair<string, JsonNode?> keyValuePair in jsonObject_Resolved)
                 {

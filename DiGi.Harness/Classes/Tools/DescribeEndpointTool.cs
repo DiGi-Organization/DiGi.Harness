@@ -29,7 +29,7 @@ namespace DiGi.Harness.Classes
         /// </summary>
         public ToolDefinition ToolDefinition { get; } = new(
             Constants.ToolName.DescribeEndpoint,
-            "Returns the full description of one WebAPI endpoint from the API index: what it does, every parameter with its type and meaning, the request body schema and the response schema. Call it before call_endpoint whenever the index line is not enough to build the call.",
+            "Returns the full description of one WebAPI endpoint from the API index: what it does, every parameter with its type and meaning, the request body schema and the response schema. Each schema is written out in full the first time it appears, with its name in \"title\"; a later {\"$ref\": \"#/components/schemas/Name\"} means the schema titled Name above. Use the property names exactly as the schema spells them. Call it before call_endpoint whenever the index line is not enough to build the call.",
             """{"type":"object","properties":{"method":{"type":"string","enum":["GET","POST"],"description":"The HTTP method from the API index."},"path":{"type":"string","description":"The endpoint path from the API index, such as /gis/building2d/itemsbyreferences."}},"required":["method","path"],"additionalProperties":false}""");
 
         /// <summary>
