@@ -153,6 +153,7 @@ namespace DiGi.Harness
 
                 case "error":
                     completionState.ErrorMessage = string.Concat(Text(jsonObject["error"]?["type"]) ?? "error", ": ", Text(jsonObject["error"]?["message"]));
+                    completionState.ErrorJson = jsonObject["error"]?.ToJsonString();
                     break;
             }
 

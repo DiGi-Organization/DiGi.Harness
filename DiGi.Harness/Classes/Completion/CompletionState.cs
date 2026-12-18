@@ -60,6 +60,16 @@ namespace DiGi.Harness.Classes
         public string? ErrorMessage { get; set; }
 
         /// <summary>
+        /// Gets or sets the whole error object reported inside the stream as JSON text, used to find its kind, or null.
+        /// </summary>
+        public string? ErrorJson { get; set; }
+
+        /// <summary>
+        /// Gets or sets the HTTP status named by the error object inside the stream (OpenRouter sends it as <c>code</c>), or zero.
+        /// </summary>
+        public int ErrorStatusCode { get; set; }
+
+        /// <summary>
         /// Gets or sets the refusal explanation reported with a refusal stop reason, or null.
         /// </summary>
         public string? RefusalMessage { get; set; }

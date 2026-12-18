@@ -16,7 +16,8 @@ namespace DiGi.Harness
     {
         /// <summary>
         /// Sends one streamed model request and reads the response to its end, emitting text and thinking events as they arrive.
-        /// <para>Failures are returned, not thrown: no answer (connection failure, timeout, a dropped stream) is <see cref="ErrorCategory.Unavailable"/>; a failure status or an error event inside the stream is <see cref="ErrorCategory.UpstreamFault"/>. Error messages quote at most a short part of the upstream body and never the key. Only a requested cancellation is rethrown.</para>
+        /// <para>Failures are returned, not thrown: no answer (connection failure, timeout, a dropped stream) is <see cref="ErrorCategory.Unavailable"/>; a failure status or an error event inside the stream is <see cref="ErrorCategory.KeyRefused"/>, <see cref="ErrorCategory.LimitReached"/> or otherwise <see cref="ErrorCategory.UpstreamFault"/>; an answer above <see cref="Constants.Default.MaxAnswerCharacters"/> is <see cref="ErrorCategory.AnswerTooLong"/> and is dropped. Error messages quote at most a short part of the upstream body, and keys are removed from it (<see cref="Query.WithoutKey(string?, string?)"/>). Only a requested cancellation is rethrown.</para>
+        /// <para>The client must not follow redirects: .NET would pass the <c>x-api-key</c> header and the conversation on to the other address. A redirect is then a failure status like any other.</para>
         /// </summary>
         /// <param name="httpClient">The HTTP client; its timeout bounds the whole request.</param>
         /// <param name="providerConfiguration">The provider.</param>
@@ -60,7 +61,7 @@ namespace DiGi.Harness
                     string text = string.Empty;
                     try
                     {
-                        text = await httpResponseMessage.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                        text = await httpResponseMessage.Content.TextAsync(Constants.Default.MaxErrorBytes, cancellationToken).ConfigureAwait(false);
                     }
                     catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
                     {
@@ -73,22 +74,21 @@ namespace DiGi.Harness
                     string? message = null;
                     try
                     {
+                        // Google wraps the error object in an array; some local servers send the error as a plain string.
                         JsonNode? jsonNode = JsonNode.Parse(text);
-                        message = (jsonNode?["error"]?["message"] ?? jsonNode?["message"] ?? jsonNode?["error"]) is JsonValue jsonValue && jsonValue.TryGetValue(out string? message_Temp) ? message_Temp : null;
+                        JsonObject? jsonObject_Body = (jsonNode is JsonArray jsonArray && jsonArray.Count != 0 ? jsonArray[0] : jsonNode) as JsonObject;
+                        message = ((jsonObject_Body?["error"] as JsonObject)?["message"] ?? jsonObject_Body?["message"] ?? jsonObject_Body?["error"]) is JsonValue jsonValue && jsonValue.TryGetValue(out string? message_Temp) ? message_Temp : null;
                     }
                     catch (JsonException)
                     {
                     }
 
-                    message ??= text;
-                    if (message.Length > Constants.Default.MaxErrorCharacters)
-                    {
-                        message = string.Concat(message[..Constants.Default.MaxErrorCharacters], "…");
-                    }
-
                     int statusCode = (int)httpResponseMessage.StatusCode;
-                    Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "Harness: provider {Provider} answered {StatusCode}.", providerConfiguration.Name ?? string.Empty, statusCode);
-                    return new CompletionResult(null, StopReason.Undefined, null, ErrorCategory.UpstreamFault, string.Concat("The model provider answered ", statusCode.ToString(System.Globalization.CultureInfo.InvariantCulture), ": ", message));
+                    message = statusCode is >= 300 and < 400 ? "a redirect to another address, which is not followed. Correct the address of the provider." : ErrorText(message ?? text);
+
+                    ErrorCategory errorCategory = Query.ErrorCategory(text, statusCode);
+                    Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "Harness: provider {Provider} answered {StatusCode} ({ErrorCategory}).", providerConfiguration.Name ?? string.Empty, statusCode, errorCategory);
+                    return new CompletionResult(null, StopReason.Undefined, null, errorCategory, string.Concat(ErrorTitle(errorCategory, "The model provider answered with an error"), " (", statusCode.ToString(System.Globalization.CultureInfo.InvariantCulture), "): ", message));
                 }
 
                 CompletionState completionState = new(providerConfiguration.Protocol);
@@ -117,6 +117,11 @@ namespace DiGi.Harness
                             ? completionState.Update_Anthropic(jsonObject, elapsedMilliseconds)
                             : completionState.Update_OpenAI(jsonObject, elapsedMilliseconds);
 
+                        if (completionState.ContentStates.Count > Constants.Default.MaxAnswerBlocks || completionState.Characters() > Constants.Default.MaxAnswerCharacters)
+                        {
+                            throw new InvalidDataException("The answer is larger than the limit.");
+                        }
+
                         if (func is not null)
                         {
                             foreach (HarnessEvent harnessEvent in harnessEvents)
@@ -124,11 +129,16 @@ namespace DiGi.Harness
                                 await func(harnessEvent, cancellationToken_Event).ConfigureAwait(false);
                             }
                         }
-                    }, cancellationToken).ConfigureAwait(false);
+                    }, Constants.Default.MaxEventCharacters, Constants.Default.MaxStreamBytes, cancellationToken).ConfigureAwait(false);
                 }
                 catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
                 {
                     throw;
+                }
+                catch (InvalidDataException)
+                {
+                    Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "Harness: the answer of provider {Provider} exceeded the size limit and was dropped.", providerConfiguration.Name ?? string.Empty);
+                    return new CompletionResult(null, StopReason.Undefined, null, ErrorCategory.AnswerTooLong, "The answer of the model was too long and was stopped. Ask for a shorter answer.");
                 }
                 catch (Exception exception) when (exception is HttpRequestException or IOException or TaskCanceledException)
                 {
@@ -140,11 +150,27 @@ namespace DiGi.Harness
 
                 if (!string.IsNullOrEmpty(completionState.ErrorMessage))
                 {
-                    string message = completionState.ErrorMessage.Length > Constants.Default.MaxErrorCharacters ? string.Concat(completionState.ErrorMessage[..Constants.Default.MaxErrorCharacters], "…") : completionState.ErrorMessage;
-                    return new CompletionResult(null, completionState.StopReason, usage, ErrorCategory.UpstreamFault, string.Concat("The model provider reported an error: ", message));
+                    ErrorCategory errorCategory = Query.ErrorCategory(completionState.ErrorJson, completionState.ErrorStatusCode);
+                    return new CompletionResult(null, completionState.StopReason, usage, errorCategory, string.Concat(ErrorTitle(errorCategory, "The model provider reported an error"), ": ", ErrorText(completionState.ErrorMessage)));
                 }
 
-                return new CompletionResult(Convert.ToHarness_Message(completionState), completionState.StopReason, usage, ErrorCategory.Undefined, completionState.RefusalMessage);
+                return new CompletionResult(Convert.ToHarness_Message(completionState), completionState.StopReason, usage, ErrorCategory.Undefined, completionState.RefusalMessage is null ? null : ErrorText(completionState.RefusalMessage));
+            }
+
+            string ErrorText(string text)
+            {
+                string result = Query.WithoutKey(text, Query.ApiKey(providerConfiguration)) ?? string.Empty;
+                return result.Length > Constants.Default.MaxErrorCharacters ? string.Concat(result[..Constants.Default.MaxErrorCharacters], "…") : result;
+            }
+
+            static string ErrorTitle(ErrorCategory errorCategory, string title)
+            {
+                return errorCategory switch
+                {
+                    ErrorCategory.KeyRefused => "The model provider refused the key",
+                    ErrorCategory.LimitReached => "The limit or the credit at the model provider is used up",
+                    _ => title,
+                };
             }
         }
     }

@@ -19,7 +19,7 @@ namespace DiGi.Harness
         /// Runs one turn of the agent loop on a conversation whose last message is the user's: requests the model, runs the tools it calls, returns their results, and repeats until the model answers without calling a tool.
         /// <para>Events are handed to <paramref name="func"/> one at a time, never concurrently. Every step emits <see cref="StepStartedEvent"/> and <see cref="UsageEvent"/>; every tool call emits <see cref="ToolCallStartedEvent"/> and <see cref="ToolCallCompletedEvent"/>; the turn always ends with <see cref="TurnCompletedEvent"/>, preceded by <see cref="ErrorEvent"/> when it failed.</para>
         /// <para><b>Iteration limit.</b> After <see cref="RunOptions.MaxToolIterations"/> steps in which the model called tools, it gets one more step (so <see cref="TurnResult.Steps"/> is the limit plus one) with the tools still offered but tool use turned off (<see cref="ToolChoice.None"/>) and <see cref="Constants.Default.FinalStepPrompt"/> appended to the system prompt; that request's prompt differs from the cached one. A text answer ends the turn without an error. When that step fails at the provider, or the model calls a tool anyway, the turn ends with <see cref="ErrorCategory.MaxToolIterations"/>; a refusal or a cut-off answer keeps its own category.</para>
-        /// <para>The conversation never ends with an unanswered tool call: tool calls the loop does not run (output cut off, a refusal, a tool call in the final step, a cancellation) get error results. Tool calls of one step run in parallel and their results go back in one message. A tool input that is not a JSON object, or lacks a property the schema requires, is answered with an error result without running the tool. Results longer than <see cref="RunOptions.MaxToolResultCharacters"/> are truncated with a note. Only a requested cancellation is rethrown.</para>
+        /// <para>The conversation never ends with an unanswered tool call: tool calls the loop does not run (output cut off, a refusal, a tool call in the final step, a cancellation) get error results. Tool calls of one step run in parallel and their results go back in one message; calls beyond <see cref="Constants.Default.MaxToolCallsPerStep"/> in one step are not run, emit no events and get an error result. A tool input that is not a JSON object, or lacks a property the schema requires, is answered with an error result without running the tool. Results longer than <see cref="RunOptions.MaxToolResultCharacters"/> are truncated with a note. Only a requested cancellation is rethrown.</para>
         /// </summary>
         /// <param name="conversation">The conversation; the turn's messages are appended to it.</param>
         /// <param name="httpClient">The HTTP client used for the model requests.</param>
@@ -160,10 +160,17 @@ namespace DiGi.Harness
                         break;
                     }
 
+                    List<ToolUseContent> toolUseContents_Run = toolUseContents;
+                    if (toolUseContents.Count > Constants.Default.MaxToolCallsPerStep)
+                    {
+                        Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "Harness: the model made {Count} tool calls in one step; the first {MaxToolCallsPerStep} run.", toolUseContents.Count, Constants.Default.MaxToolCallsPerStep);
+                        toolUseContents_Run = toolUseContents.GetRange(0, Constants.Default.MaxToolCallsPerStep);
+                    }
+
                     ToolResultContent[] toolResultContents;
                     try
                     {
-                        toolResultContents = await Task.WhenAll(toolUseContents.ConvertAll(InvokeAsync)).ConfigureAwait(false);
+                        toolResultContents = await Task.WhenAll(toolUseContents_Run.ConvertAll(InvokeAsync)).ConfigureAwait(false);
                     }
                     catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
                     {
@@ -172,7 +179,11 @@ namespace DiGi.Harness
                     }
 
                     toolCalls += toolResultContents.Length;
-                    conversation.Add(new Message(Role.User, toolResultContents));
+                    conversation.Add(new Message(Role.User,
+                    [
+                        .. toolResultContents,
+                        .. toolUseContents.Skip(toolUseContents_Run.Count).Select(x => new ToolResultContent(x.Id, string.Concat("Not run: too many calls in one step, at most ", Constants.Default.MaxToolCallsPerStep.ToString(CultureInfo.InvariantCulture), " are run. Make the call again in the next step if it is still needed."), true)),
+                    ]));
                 }
             }
 

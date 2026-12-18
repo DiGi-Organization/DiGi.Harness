@@ -81,6 +81,7 @@ Derived
 ↳ [ToolUseContent](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ToolUseContent 'DiGi\.Harness\.Classes\.ToolUseContent')  
 ↳ [TurnResult](DiGi.Harness.Classes.md#DiGi.Harness.Classes.TurnResult 'DiGi\.Harness\.Classes\.TurnResult')  
 ↳ [Usage](DiGi.Harness.Classes.md#DiGi.Harness.Classes.Usage 'DiGi\.Harness\.Classes\.Usage')  
+↳ [UserProvider](DiGi.Harness.Classes.md#DiGi.Harness.Classes.UserProvider 'DiGi\.Harness\.Classes\.UserProvider')  
 ↳ [IContent](DiGi.Harness.Interfaces.md#DiGi.Harness.Interfaces.IContent 'DiGi\.Harness\.Interfaces\.IContent')  
 ↳ [IHarnessEvent](DiGi.Harness.Interfaces.md#DiGi.Harness.Interfaces.IHarnessEvent 'DiGi\.Harness\.Interfaces\.IHarnessEvent')  
 ↳ [IHarnessSerializableObject](DiGi.Harness.Interfaces.md#DiGi.Harness.Interfaces.IHarnessSerializableObject 'DiGi\.Harness\.Interfaces\.IHarnessSerializableObject')  
@@ -113,6 +114,7 @@ Derived
 ↳ [ToolUseContent](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ToolUseContent 'DiGi\.Harness\.Classes\.ToolUseContent')  
 ↳ [TurnResult](DiGi.Harness.Classes.md#DiGi.Harness.Classes.TurnResult 'DiGi\.Harness\.Classes\.TurnResult')  
 ↳ [Usage](DiGi.Harness.Classes.md#DiGi.Harness.Classes.Usage 'DiGi\.Harness\.Classes\.Usage')  
+↳ [UserProvider](DiGi.Harness.Classes.md#DiGi.Harness.Classes.UserProvider 'DiGi\.Harness\.Classes\.UserProvider')  
 ↳ [IContent](DiGi.Harness.Interfaces.md#DiGi.Harness.Interfaces.IContent 'DiGi\.Harness\.Interfaces\.IContent')  
 ↳ [IHarnessEvent](DiGi.Harness.Interfaces.md#DiGi.Harness.Interfaces.IHarnessEvent 'DiGi\.Harness\.Interfaces\.IHarnessEvent')
 

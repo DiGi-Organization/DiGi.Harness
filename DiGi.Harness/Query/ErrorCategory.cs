@@ -1,0 +1,47 @@
+using System;
+
+namespace DiGi.Harness
+{
+    public static partial class Query
+    {
+        /// <summary>
+        /// Tells a refused key and a used-up limit apart from the other errors of a model provider.
+        /// <para>The status alone is not enough: Anthropic answers 400 when a spending limit set by the account owner is reached, Google answers 400 for an invalid key, and 403 also means a region or a content rule. The error's text is therefore searched for the providers' own codes and phrases. A status of 500 or more is always <see cref="Enums.ErrorCategory.UpstreamFault"/>.</para>
+        /// </summary>
+        /// <param name="error">The error body or the error object of a stream, as text.</param>
+        /// <param name="statusCode">The HTTP status, or zero when the error arrived inside a stream.</param>
+        /// <returns><see cref="Enums.ErrorCategory.KeyRefused"/>, <see cref="Enums.ErrorCategory.LimitReached"/> or <see cref="Enums.ErrorCategory.UpstreamFault"/>.</returns>
+        public static Enums.ErrorCategory ErrorCategory(this string? error, int statusCode)
+        {
+            switch (statusCode)
+            {
+                case 401:
+                    return Enums.ErrorCategory.KeyRefused;
+
+                case 402:
+                case 429:
+                    return Enums.ErrorCategory.LimitReached;
+
+                case >= 500:
+                    return Enums.ErrorCategory.UpstreamFault;
+            }
+
+            if (Contains("insufficient_quota", "exceeded your current quota", "insufficient balance", "insufficient credits", "credit balance", "billing_error", "rate_limit_error", "rate_limit_exceeded", "usage limits", "key limit exceeded"))
+            {
+                return Enums.ErrorCategory.LimitReached;
+            }
+
+            if (Contains("authentication_error", "permission_error", "invalid_api_key", "API_KEY_INVALID", "API key not valid", "invalid API key", "incorrect API key"))
+            {
+                return Enums.ErrorCategory.KeyRefused;
+            }
+
+            return Enums.ErrorCategory.UpstreamFault;
+
+            bool Contains(params string[] values)
+            {
+                return error is not null && Array.Exists(values, x => error.Contains(x, StringComparison.OrdinalIgnoreCase));
+            }
+        }
+    }
+}

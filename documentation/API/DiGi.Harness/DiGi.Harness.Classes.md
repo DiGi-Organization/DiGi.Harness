@@ -309,6 +309,19 @@ public System.Collections.Generic.SortedDictionary<int,DiGi.Harness.Classes.Cont
 #### Property Value
 [System\.Collections\.Generic\.SortedDictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.sorteddictionary-2 'System\.Collections\.Generic\.SortedDictionary\`2')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.sorteddictionary-2 'System\.Collections\.Generic\.SortedDictionary\`2')[ContentState](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ContentState 'DiGi\.Harness\.Classes\.ContentState')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.sorteddictionary-2 'System\.Collections\.Generic\.SortedDictionary\`2')
 
+<a name='DiGi.Harness.Classes.CompletionState.ErrorJson'></a>
+
+## CompletionState\.ErrorJson Property
+
+Gets or sets the whole error object reported inside the stream as JSON text, used to find its kind, or null\.
+
+```csharp
+public string? ErrorJson { get; set; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Harness.Classes.CompletionState.ErrorMessage'></a>
 
 ## CompletionState\.ErrorMessage Property
@@ -321,6 +334,19 @@ public string? ErrorMessage { get; set; }
 
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Harness.Classes.CompletionState.ErrorStatusCode'></a>
+
+## CompletionState\.ErrorStatusCode Property
+
+Gets or sets the HTTP status named by the error object inside the stream \(OpenRouter sends it as `code`\), or zero\.
+
+```csharp
+public int ErrorStatusCode { get; set; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 <a name='DiGi.Harness.Classes.CompletionState.InputTokens'></a>
 
@@ -992,58 +1018,64 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 Implements [IHarnessSerializableObject](DiGi.Harness.Interfaces.md#DiGi.Harness.Interfaces.IHarnessSerializableObject 'DiGi\.Harness\.Interfaces\.IHarnessSerializableObject'), [IHarnessObject](DiGi.Harness.Interfaces.md#DiGi.Harness.Interfaces.IHarnessObject 'DiGi\.Harness\.Interfaces\.IHarnessObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
 ### Constructors
 
-<a name='DiGi.Harness.Classes.HarnessConfiguration.HarnessConfiguration(bool,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ProviderConfiguration_,int,int,int,System.Collections.Generic.IEnumerable_string_)'></a>
+<a name='DiGi.Harness.Classes.HarnessConfiguration.HarnessConfiguration(bool,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ProviderConfiguration_,int,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.UserProvider_)'></a>
 
-## HarnessConfiguration\(bool, string, IEnumerable\<ProviderConfiguration\>, int, int, int, IEnumerable\<string\>\) Constructor
+## HarnessConfiguration\(bool, string, IEnumerable\<ProviderConfiguration\>, int, int, int, IEnumerable\<string\>, IEnumerable\<UserProvider\>\) Constructor
 
 Initializes a new instance of the [HarnessConfiguration](DiGi.Harness.Classes.md#DiGi.Harness.Classes.HarnessConfiguration 'DiGi\.Harness\.Classes\.HarnessConfiguration') class\.
 
 ```csharp
-public HarnessConfiguration(bool enabled, string? defaultProviderName, System.Collections.Generic.IEnumerable<DiGi.Harness.Classes.ProviderConfiguration>? providers, int maxToolIterations, int maxToolResultCharacters, int requestTimeoutSeconds, System.Collections.Generic.IEnumerable<string>? allowedUserIds);
+public HarnessConfiguration(bool enabled, string? defaultProviderName, System.Collections.Generic.IEnumerable<DiGi.Harness.Classes.ProviderConfiguration>? providers, int maxToolIterations, int maxToolResultCharacters, int requestTimeoutSeconds, System.Collections.Generic.IEnumerable<string>? allowedUserIds, System.Collections.Generic.IEnumerable<DiGi.Harness.Classes.UserProvider>? userProviders);
 ```
 #### Parameters
 
-<a name='DiGi.Harness.Classes.HarnessConfiguration.HarnessConfiguration(bool,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ProviderConfiguration_,int,int,int,System.Collections.Generic.IEnumerable_string_).enabled'></a>
+<a name='DiGi.Harness.Classes.HarnessConfiguration.HarnessConfiguration(bool,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ProviderConfiguration_,int,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.UserProvider_).enabled'></a>
 
 `enabled` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 Whether the harness is enabled\.
 
-<a name='DiGi.Harness.Classes.HarnessConfiguration.HarnessConfiguration(bool,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ProviderConfiguration_,int,int,int,System.Collections.Generic.IEnumerable_string_).defaultProviderName'></a>
+<a name='DiGi.Harness.Classes.HarnessConfiguration.HarnessConfiguration(bool,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ProviderConfiguration_,int,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.UserProvider_).defaultProviderName'></a>
 
 `defaultProviderName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The name of the provider selected for a new session\.
 
-<a name='DiGi.Harness.Classes.HarnessConfiguration.HarnessConfiguration(bool,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ProviderConfiguration_,int,int,int,System.Collections.Generic.IEnumerable_string_).providers'></a>
+<a name='DiGi.Harness.Classes.HarnessConfiguration.HarnessConfiguration(bool,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ProviderConfiguration_,int,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.UserProvider_).providers'></a>
 
 `providers` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[ProviderConfiguration](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ProviderConfiguration 'DiGi\.Harness\.Classes\.ProviderConfiguration')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The providers\.
 
-<a name='DiGi.Harness.Classes.HarnessConfiguration.HarnessConfiguration(bool,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ProviderConfiguration_,int,int,int,System.Collections.Generic.IEnumerable_string_).maxToolIterations'></a>
+<a name='DiGi.Harness.Classes.HarnessConfiguration.HarnessConfiguration(bool,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ProviderConfiguration_,int,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.UserProvider_).maxToolIterations'></a>
 
 `maxToolIterations` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The maximum number of model requests in one turn; zero or less uses the default\.
 
-<a name='DiGi.Harness.Classes.HarnessConfiguration.HarnessConfiguration(bool,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ProviderConfiguration_,int,int,int,System.Collections.Generic.IEnumerable_string_).maxToolResultCharacters'></a>
+<a name='DiGi.Harness.Classes.HarnessConfiguration.HarnessConfiguration(bool,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ProviderConfiguration_,int,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.UserProvider_).maxToolResultCharacters'></a>
 
 `maxToolResultCharacters` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The maximum number of characters of one tool result; zero or less uses the default\.
 
-<a name='DiGi.Harness.Classes.HarnessConfiguration.HarnessConfiguration(bool,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ProviderConfiguration_,int,int,int,System.Collections.Generic.IEnumerable_string_).requestTimeoutSeconds'></a>
+<a name='DiGi.Harness.Classes.HarnessConfiguration.HarnessConfiguration(bool,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ProviderConfiguration_,int,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.UserProvider_).requestTimeoutSeconds'></a>
 
 `requestTimeoutSeconds` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The timeout of one model request in seconds; zero or less uses the default\.
 
-<a name='DiGi.Harness.Classes.HarnessConfiguration.HarnessConfiguration(bool,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ProviderConfiguration_,int,int,int,System.Collections.Generic.IEnumerable_string_).allowedUserIds'></a>
+<a name='DiGi.Harness.Classes.HarnessConfiguration.HarnessConfiguration(bool,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ProviderConfiguration_,int,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.UserProvider_).allowedUserIds'></a>
 
 `allowedUserIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The users allowed to chat; null or empty allows every signed\-in user\.
+
+<a name='DiGi.Harness.Classes.HarnessConfiguration.HarnessConfiguration(bool,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ProviderConfiguration_,int,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.UserProvider_).userProviders'></a>
+
+`userProviders` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[UserProvider](DiGi.Harness.Classes.md#DiGi.Harness.Classes.UserProvider 'DiGi\.Harness\.Classes\.UserProvider')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The services users may connect with their own key; null or empty offers none\.
 
 <a name='DiGi.Harness.Classes.HarnessConfiguration.HarnessConfiguration(DiGi.Harness.Classes.HarnessConfiguration)'></a>
 
@@ -1170,6 +1202,19 @@ public int RequestTimeoutSeconds { get; }
 
 #### Property Value
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Harness.Classes.HarnessConfiguration.UserProviders'></a>
+
+## HarnessConfiguration\.UserProviders Property
+
+Gets the services users may connect with their own key; null or empty offers none\.
+
+```csharp
+public System.Collections.Generic.IReadOnlyList<DiGi.Harness.Classes.UserProvider>? UserProviders { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[UserProvider](DiGi.Harness.Classes.md#DiGi.Harness.Classes.UserProvider 'DiGi\.Harness\.Classes\.UserProvider')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
 
 <a name='DiGi.Harness.Classes.HarnessEvent'></a>
 
@@ -3619,3 +3664,161 @@ public DiGi.Harness.Classes.Usage? Usage { get; }
 
 #### Property Value
 [Usage](DiGi.Harness.Classes.md#DiGi.Harness.Classes.Usage 'DiGi\.Harness\.Classes\.Usage')
+
+<a name='DiGi.Harness.Classes.UserProvider'></a>
+
+## UserProvider Class
+
+A cloud service a user may connect with a key of their own\.
+
+The user picks a service from this list and never types an address, so the server cannot be told to call an arbitrary one. It holds no key and no model: both belong to the user's connection.
+
+```csharp
+public class UserProvider : DiGi.Core.Classes.SerializableObject, DiGi.Harness.Interfaces.IHarnessSerializableObject, DiGi.Harness.Interfaces.IHarnessObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → UserProvider
+
+Implements [IHarnessSerializableObject](DiGi.Harness.Interfaces.md#DiGi.Harness.Interfaces.IHarnessSerializableObject 'DiGi\.Harness\.Interfaces\.IHarnessSerializableObject'), [IHarnessObject](DiGi.Harness.Interfaces.md#DiGi.Harness.Interfaces.IHarnessObject 'DiGi\.Harness\.Interfaces\.IHarnessObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(DiGi.Harness.Classes.UserProvider)'></a>
+
+## UserProvider\(UserProvider\) Constructor
+
+Initializes a new instance of the [UserProvider](DiGi.Harness.Classes.md#DiGi.Harness.Classes.UserProvider 'DiGi\.Harness\.Classes\.UserProvider') class by copying another instance\.
+
+```csharp
+public UserProvider(DiGi.Harness.Classes.UserProvider? userProvider);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(DiGi.Harness.Classes.UserProvider).userProvider'></a>
+
+`userProvider` [UserProvider](DiGi.Harness.Classes.md#DiGi.Harness.Classes.UserProvider 'DiGi\.Harness\.Classes\.UserProvider')
+
+The instance to copy from\.
+
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string)'></a>
+
+## UserProvider\(string, string, Protocol, string, string\) Constructor
+
+Initializes a new instance of the [UserProvider](DiGi.Harness.Classes.md#DiGi.Harness.Classes.UserProvider 'DiGi\.Harness\.Classes\.UserProvider') class\.
+
+```csharp
+public UserProvider(string? name, string? displayName, DiGi.Harness.Enums.Protocol protocol, string? baseUri, string? keyUri);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The unique name a connection is stored with; renaming it makes the existing connections unusable\.
+
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string).displayName'></a>
+
+`displayName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name shown to users\.
+
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string).protocol'></a>
+
+`protocol` [Protocol](DiGi.Harness.Enums.md#DiGi.Harness.Enums.Protocol 'DiGi\.Harness\.Enums\.Protocol')
+
+The wire protocol\.
+
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string).baseUri'></a>
+
+`baseUri` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The base URI, in the form described at [BaseUri](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ProviderConfiguration.BaseUri 'DiGi\.Harness\.Classes\.ProviderConfiguration\.BaseUri')\.
+
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string).keyUri'></a>
+
+`keyUri` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The page of the service where a user creates a key\.
+
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(System.Text.Json.Nodes.JsonObject)'></a>
+
+## UserProvider\(JsonObject\) Constructor
+
+Initializes a new instance of the [UserProvider](DiGi.Harness.Classes.md#DiGi.Harness.Classes.UserProvider 'DiGi\.Harness\.Classes\.UserProvider') class from a JSON object\.
+
+```csharp
+public UserProvider(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read from\.
+### Properties
+
+<a name='DiGi.Harness.Classes.UserProvider.BaseUri'></a>
+
+## UserProvider\.BaseUri Property
+
+Gets the base URI\.
+
+```csharp
+public string? BaseUri { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Harness.Classes.UserProvider.DisplayName'></a>
+
+## UserProvider\.DisplayName Property
+
+Gets the name shown to users\.
+
+```csharp
+public string? DisplayName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Harness.Classes.UserProvider.KeyUri'></a>
+
+## UserProvider\.KeyUri Property
+
+Gets the page of the service where a user creates a key\.
+
+```csharp
+public string? KeyUri { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Harness.Classes.UserProvider.Name'></a>
+
+## UserProvider\.Name Property
+
+Gets the unique name a connection is stored with\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Harness.Classes.UserProvider.Protocol'></a>
+
+## UserProvider\.Protocol Property
+
+Gets the wire protocol\.
+
+```csharp
+public DiGi.Harness.Enums.Protocol Protocol { get; }
+```
+
+#### Property Value
+[Protocol](DiGi.Harness.Enums.md#DiGi.Harness.Enums.Protocol 'DiGi\.Harness\.Enums\.Protocol')

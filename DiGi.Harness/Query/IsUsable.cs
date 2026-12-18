@@ -8,7 +8,7 @@ namespace DiGi.Harness
     {
         /// <summary>
         /// Checks that a provider can be called: enabled, with a protocol, an absolute HTTP(S) base URI, a model and a name.
-        /// <para>The key is not checked: a local server needs none, and a provider that needs one answers 401, reported as an upstream fault.</para>
+        /// <para>The key is not checked: a local server needs none, and a provider that needs one answers 401, reported as <see cref="Enums.ErrorCategory.KeyRefused"/>.</para>
         /// </summary>
         /// <param name="providerConfiguration">The provider.</param>
         /// <returns>True when the provider can be called.</returns>

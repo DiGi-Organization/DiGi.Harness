@@ -1,0 +1,103 @@
+using DiGi.Core.Classes;
+using DiGi.Harness.Enums;
+using DiGi.Harness.Interfaces;
+using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
+
+namespace DiGi.Harness.Classes
+{
+    /// <summary>
+    /// A cloud service a user may connect with a key of their own.
+    /// <para>The user picks a service from this list and never types an address, so the server cannot be told to call an arbitrary one. It holds no key and no model: both belong to the user's connection.</para>
+    /// </summary>
+    public class UserProvider : SerializableObject, IHarnessSerializableObject
+    {
+        [JsonInclude, JsonPropertyName(nameof(Name))]
+        private readonly string? name;
+
+        [JsonInclude, JsonPropertyName(nameof(DisplayName))]
+        private readonly string? displayName;
+
+        [JsonInclude, JsonPropertyName(nameof(Protocol))]
+        private readonly Protocol protocol;
+
+        [JsonInclude, JsonPropertyName(nameof(BaseUri))]
+        private readonly string? baseUri;
+
+        [JsonInclude, JsonPropertyName(nameof(KeyUri))]
+        private readonly string? keyUri;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UserProvider"/> class.
+        /// </summary>
+        /// <param name="name">The unique name a connection is stored with; renaming it makes the existing connections unusable.</param>
+        /// <param name="displayName">The name shown to users.</param>
+        /// <param name="protocol">The wire protocol.</param>
+        /// <param name="baseUri">The base URI, in the form described at <see cref="ProviderConfiguration.BaseUri"/>.</param>
+        /// <param name="keyUri">The page of the service where a user creates a key.</param>
+        public UserProvider(string? name, string? displayName, Protocol protocol, string? baseUri, string? keyUri)
+        {
+            this.name = name;
+            this.displayName = displayName;
+            this.protocol = protocol;
+            this.baseUri = baseUri;
+            this.keyUri = keyUri;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UserProvider"/> class by copying another instance.
+        /// </summary>
+        /// <param name="userProvider">The instance to copy from.</param>
+        public UserProvider(UserProvider? userProvider)
+            : base(userProvider)
+        {
+            if (userProvider is not null)
+            {
+                name = userProvider.name;
+                displayName = userProvider.displayName;
+                protocol = userProvider.protocol;
+                baseUri = userProvider.baseUri;
+                keyUri = userProvider.keyUri;
+            }
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UserProvider"/> class from a JSON object.
+        /// </summary>
+        /// <param name="jsonObject">The JSON object to read from.</param>
+        public UserProvider(JsonObject? jsonObject)
+            : base(jsonObject)
+        {
+        }
+
+        /// <summary>
+        /// Gets the unique name a connection is stored with.
+        /// </summary>
+        [JsonIgnore]
+        public string? Name => name;
+
+        /// <summary>
+        /// Gets the name shown to users.
+        /// </summary>
+        [JsonIgnore]
+        public string? DisplayName => displayName;
+
+        /// <summary>
+        /// Gets the wire protocol.
+        /// </summary>
+        [JsonIgnore]
+        public Protocol Protocol => protocol;
+
+        /// <summary>
+        /// Gets the base URI.
+        /// </summary>
+        [JsonIgnore]
+        public string? BaseUri => baseUri;
+
+        /// <summary>
+        /// Gets the page of the service where a user creates a key.
+        /// </summary>
+        [JsonIgnore]
+        public string? KeyUri => keyUri;
+    }
+}

@@ -29,7 +29,7 @@ namespace DiGi.Harness
             if (path_Resolved is null)
             {
                 Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "Harness: no {FileName} found - the harness is disabled.", Constants.FileName.Harness);
-                return new Classes.HarnessConfiguration(false, null, null, 0, 0, 0, null);
+                return new Classes.HarnessConfiguration(false, null, null, 0, 0, 0, null, null);
             }
 
             try
@@ -37,23 +37,14 @@ namespace DiGi.Harness
                 if (JsonNode.Parse(File.ReadAllText(path_Resolved)) is not JsonObject jsonObject)
                 {
                     Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "Harness: {Path} is not a JSON object - the harness is disabled.", path_Resolved);
-                    return new Classes.HarnessConfiguration(false, null, null, 0, 0, 0, null);
+                    return new Classes.HarnessConfiguration(false, null, null, 0, 0, 0, null, null);
                 }
 
                 string? typeName_Configuration = Core.Query.FullTypeName(typeof(Classes.HarnessConfiguration));
-                string? typeName_Provider = Core.Query.FullTypeName(typeof(Classes.ProviderConfiguration));
 
                 jsonObject[Core.Constants.Serialization.PropertyName.Type] = typeName_Configuration;
-                if (jsonObject[nameof(Classes.HarnessConfiguration.Providers)] is JsonArray jsonArray_Providers)
-                {
-                    foreach (JsonNode? jsonNode_Provider in jsonArray_Providers)
-                    {
-                        if (jsonNode_Provider is JsonObject jsonObject_Provider)
-                        {
-                            jsonObject_Provider[Core.Constants.Serialization.PropertyName.Type] = typeName_Provider;
-                        }
-                    }
-                }
+                SetTypeName(jsonObject[nameof(Classes.HarnessConfiguration.Providers)], Core.Query.FullTypeName(typeof(Classes.ProviderConfiguration)));
+                SetTypeName(jsonObject[nameof(Classes.HarnessConfiguration.UserProviders)], Core.Query.FullTypeName(typeof(Classes.UserProvider)));
 
                 Classes.HarnessConfiguration harnessConfiguration = new(jsonObject);
 
@@ -63,7 +54,23 @@ namespace DiGi.Harness
             catch (Exception exception) when (exception is JsonException or IOException or UnauthorizedAccessException)
             {
                 Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "Harness: {Path} could not be read ({Error}) - the harness is disabled.", path_Resolved, exception.GetType().Name);
-                return new Classes.HarnessConfiguration(false, null, null, 0, 0, 0, null);
+                return new Classes.HarnessConfiguration(false, null, null, 0, 0, 0, null, null);
+            }
+
+            static void SetTypeName(JsonNode? jsonNode, string? typeName)
+            {
+                if (jsonNode is not JsonArray jsonArray)
+                {
+                    return;
+                }
+
+                foreach (JsonNode? jsonNode_Item in jsonArray)
+                {
+                    if (jsonNode_Item is JsonObject jsonObject_Item)
+                    {
+                        jsonObject_Item[Core.Constants.Serialization.PropertyName.Type] = typeName;
+                    }
+                }
             }
         }
     }

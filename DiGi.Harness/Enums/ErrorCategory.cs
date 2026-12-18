@@ -39,5 +39,20 @@ namespace DiGi.Harness.Enums
         /// The provider configuration is incomplete (no base URI, model or protocol).
         /// </summary>
         InvalidConfiguration,
+
+        /// <summary>
+        /// The provider refused the API key (missing, wrong, revoked or without the needed permission).
+        /// </summary>
+        KeyRefused,
+
+        /// <summary>
+        /// A limit of the account at the provider is reached: requests per minute, a spending limit, or no credit left.
+        /// </summary>
+        LimitReached,
+
+        /// <summary>
+        /// The answer was larger than the harness accepts and was dropped.
+        /// </summary>
+        AnswerTooLong,
     }
 }

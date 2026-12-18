@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace DiGi.Harness.Constants
 {
     /// <summary>
@@ -65,6 +67,27 @@ namespace DiGi.Harness.Constants
     }
 
     /// <summary>
+    /// How API keys are recognised in the texts of model providers.
+    /// </summary>
+    public static class ApiKey
+    {
+        /// <summary>
+        /// The text put in the place of a removed key.
+        /// </summary>
+        public const string Replacement = "[key removed]";
+
+        /// <summary>
+        /// How many consecutive characters a word must share with the key to count as a part of it.
+        /// </summary>
+        public const int FragmentCharacters = 8;
+
+        /// <summary>
+        /// The starts of the keys of known services.
+        /// </summary>
+        public static IReadOnlyList<string> Prefixes { get; } = ["sk-", "sk_", "AIza", "gsk_", "xai-", "digi_pat_"];
+    }
+
+    /// <summary>
     /// Default limits used when the configuration does not set them.
     /// </summary>
     public static class Default
@@ -83,6 +106,36 @@ namespace DiGi.Harness.Constants
         /// The default maximum number of characters of one tool result returned to the model.
         /// </summary>
         public const int MaxToolResultCharacters = 20000;
+
+        /// <summary>
+        /// The maximum number of tool calls run in one step; further calls of the step are answered with an error.
+        /// </summary>
+        public const int MaxToolCallsPerStep = 16;
+
+        /// <summary>
+        /// The maximum number of characters of one model answer (text, thinking and tool inputs together): 2 Mi.
+        /// </summary>
+        public const int MaxAnswerCharacters = 2 * 1024 * 1024;
+
+        /// <summary>
+        /// The maximum number of blocks (texts, thinking, tool calls) of one model answer, so that endless empty blocks end too.
+        /// </summary>
+        public const int MaxAnswerBlocks = 1024;
+
+        /// <summary>
+        /// The maximum number of characters of one event of a model's stream.
+        /// </summary>
+        public const int MaxEventCharacters = 4 * 1024 * 1024;
+
+        /// <summary>
+        /// The maximum number of bytes of one model's stream. Much larger than <see cref="MaxAnswerCharacters"/>, since every few characters of text arrive in an event of a few hundred bytes.
+        /// </summary>
+        public const long MaxStreamBytes = 64 * 1024 * 1024;
+
+        /// <summary>
+        /// The maximum number of bytes read of an upstream error body.
+        /// </summary>
+        public const int MaxErrorBytes = 64 * 1024;
 
         /// <summary>
         /// The default maximum number of output tokens of one model request.

@@ -55,6 +55,59 @@ public const string Version = "2023-06-01";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Harness.Constants.ApiKey'></a>
+
+## ApiKey Class
+
+How API keys are recognised in the texts of model providers\.
+
+```csharp
+public static class ApiKey
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → ApiKey
+### Fields
+
+<a name='DiGi.Harness.Constants.ApiKey.FragmentCharacters'></a>
+
+## ApiKey\.FragmentCharacters Field
+
+How many consecutive characters a word must share with the key to count as a part of it\.
+
+```csharp
+public const int FragmentCharacters = 8;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Harness.Constants.ApiKey.Replacement'></a>
+
+## ApiKey\.Replacement Field
+
+The text put in the place of a removed key\.
+
+```csharp
+public const string Replacement = "[key removed]";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+### Properties
+
+<a name='DiGi.Harness.Constants.ApiKey.Prefixes'></a>
+
+## ApiKey\.Prefixes Property
+
+The starts of the keys of known services\.
+
+```csharp
+public static System.Collections.Generic.IReadOnlyList<string> Prefixes { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
 <a name='DiGi.Harness.Constants.Default'></a>
 
 ## Default Class
@@ -83,6 +136,45 @@ The tool budget for this turn is used up and no more tools can be called. Answer
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Harness.Constants.Default.MaxAnswerBlocks'></a>
+
+## Default\.MaxAnswerBlocks Field
+
+The maximum number of blocks \(texts, thinking, tool calls\) of one model answer, so that endless empty blocks end too\.
+
+```csharp
+public const int MaxAnswerBlocks = 1024;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Harness.Constants.Default.MaxAnswerCharacters'></a>
+
+## Default\.MaxAnswerCharacters Field
+
+The maximum number of characters of one model answer \(text, thinking and tool inputs together\): 2 Mi\.
+
+```csharp
+public const int MaxAnswerCharacters = 2097152;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Harness.Constants.Default.MaxErrorBytes'></a>
+
+## Default\.MaxErrorBytes Field
+
+The maximum number of bytes read of an upstream error body\.
+
+```csharp
+public const int MaxErrorBytes = 65536;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.Harness.Constants.Default.MaxErrorCharacters'></a>
 
 ## Default\.MaxErrorCharacters Field
@@ -95,6 +187,32 @@ public const int MaxErrorCharacters = 500;
 
 #### Field Value
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Harness.Constants.Default.MaxEventCharacters'></a>
+
+## Default\.MaxEventCharacters Field
+
+The maximum number of characters of one event of a model's stream\.
+
+```csharp
+public const int MaxEventCharacters = 4194304;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Harness.Constants.Default.MaxStreamBytes'></a>
+
+## Default\.MaxStreamBytes Field
+
+The maximum number of bytes of one model's stream\. Much larger than [MaxAnswerCharacters](DiGi.Harness.Constants.md#DiGi.Harness.Constants.Default.MaxAnswerCharacters 'DiGi\.Harness\.Constants\.Default\.MaxAnswerCharacters'), since every few characters of text arrive in an event of a few hundred bytes\.
+
+```csharp
+public const long MaxStreamBytes = 67108864;
+```
+
+#### Field Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
 <a name='DiGi.Harness.Constants.Default.MaxSummaryCharacters'></a>
 
@@ -117,6 +235,19 @@ The default maximum number of output tokens of one model request\.
 
 ```csharp
 public const int MaxTokens = 16000;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Harness.Constants.Default.MaxToolCallsPerStep'></a>
+
+## Default\.MaxToolCallsPerStep Field
+
+The maximum number of tool calls run in one step; further calls of the step are answered with an error\.
+
+```csharp
+public const int MaxToolCallsPerStep = 16;
 ```
 
 #### Field Value

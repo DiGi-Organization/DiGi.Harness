@@ -33,6 +33,9 @@ namespace DiGi.Harness.Classes
         [JsonInclude, JsonPropertyName(nameof(AllowedUserIds))]
         private readonly List<string>? allowedUserIds;
 
+        [JsonInclude, JsonPropertyName(nameof(UserProviders))]
+        private readonly List<UserProvider>? userProviders;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="HarnessConfiguration"/> class.
         /// </summary>
@@ -43,7 +46,16 @@ namespace DiGi.Harness.Classes
         /// <param name="maxToolResultCharacters">The maximum number of characters of one tool result; zero or less uses the default.</param>
         /// <param name="requestTimeoutSeconds">The timeout of one model request in seconds; zero or less uses the default.</param>
         /// <param name="allowedUserIds">The users allowed to chat; null or empty allows every signed-in user.</param>
-        public HarnessConfiguration(bool enabled, string? defaultProviderName, IEnumerable<ProviderConfiguration>? providers, int maxToolIterations, int maxToolResultCharacters, int requestTimeoutSeconds, IEnumerable<string>? allowedUserIds)
+        /// <param name="userProviders">The services users may connect with their own key; null or empty offers none.</param>
+        public HarnessConfiguration(
+            bool enabled,
+            string? defaultProviderName,
+            IEnumerable<ProviderConfiguration>? providers,
+            int maxToolIterations,
+            int maxToolResultCharacters,
+            int requestTimeoutSeconds,
+            IEnumerable<string>? allowedUserIds,
+            IEnumerable<UserProvider>? userProviders)
         {
             this.enabled = enabled;
             this.defaultProviderName = defaultProviderName;
@@ -52,6 +64,7 @@ namespace DiGi.Harness.Classes
             this.maxToolResultCharacters = maxToolResultCharacters;
             this.requestTimeoutSeconds = requestTimeoutSeconds;
             this.allowedUserIds = allowedUserIds is null ? null : [.. allowedUserIds];
+            this.userProviders = userProviders is null ? null : [.. userProviders];
         }
 
         /// <summary>
@@ -81,6 +94,17 @@ namespace DiGi.Harness.Classes
                 maxToolResultCharacters = harnessConfiguration.maxToolResultCharacters;
                 requestTimeoutSeconds = harnessConfiguration.requestTimeoutSeconds;
                 allowedUserIds = harnessConfiguration.allowedUserIds is null ? null : [.. harnessConfiguration.allowedUserIds];
+                if (harnessConfiguration.userProviders is not null)
+                {
+                    userProviders = [];
+                    foreach (UserProvider userProvider in harnessConfiguration.userProviders)
+                    {
+                        if (Core.Query.Clone(userProvider) is UserProvider userProvider_Temp)
+                        {
+                            userProviders.Add(userProvider_Temp);
+                        }
+                    }
+                }
             }
         }
 
@@ -134,5 +158,11 @@ namespace DiGi.Harness.Classes
         /// </summary>
         [JsonIgnore]
         public IReadOnlyList<string>? AllowedUserIds => allowedUserIds;
+
+        /// <summary>
+        /// Gets the services users may connect with their own key; null or empty offers none.
+        /// </summary>
+        [JsonIgnore]
+        public IReadOnlyList<UserProvider>? UserProviders => userProviders;
     }
 }

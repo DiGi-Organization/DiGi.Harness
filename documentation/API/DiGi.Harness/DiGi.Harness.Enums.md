@@ -97,6 +97,24 @@ The model kept calling tools beyond the configured iteration limit\.
 
 The provider configuration is incomplete \(no base URI, model or protocol\)\.
 
+<a name='DiGi.Harness.Enums.ErrorCategory.KeyRefused'></a>
+
+`KeyRefused` 7
+
+The provider refused the API key \(missing, wrong, revoked or without the needed permission\)\.
+
+<a name='DiGi.Harness.Enums.ErrorCategory.LimitReached'></a>
+
+`LimitReached` 8
+
+A limit of the account at the provider is reached: requests per minute, a spending limit, or no credit left\.
+
+<a name='DiGi.Harness.Enums.ErrorCategory.AnswerTooLong'></a>
+
+`AnswerTooLong` 9
+
+The answer was larger than the harness accepts and was dropped\.
+
 <a name='DiGi.Harness.Enums.ExportMode'></a>
 
 ## ExportMode Enum

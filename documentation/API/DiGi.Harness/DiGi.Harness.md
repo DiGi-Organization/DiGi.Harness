@@ -337,7 +337,9 @@ True when the message was appended\.
 
 Sends one streamed model request and reads the response to its end, emitting text and thinking events as they arrive\.
 
-Failures are returned, not thrown: no answer (connection failure, timeout, a dropped stream) is [Unavailable](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.Unavailable 'DiGi\.Harness\.Enums\.ErrorCategory\.Unavailable'); a failure status or an error event inside the stream is [UpstreamFault](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.UpstreamFault 'DiGi\.Harness\.Enums\.ErrorCategory\.UpstreamFault'). Error messages quote at most a short part of the upstream body and never the key. Only a requested cancellation is rethrown.
+Failures are returned, not thrown: no answer (connection failure, timeout, a dropped stream) is [Unavailable](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.Unavailable 'DiGi\.Harness\.Enums\.ErrorCategory\.Unavailable'); a failure status or an error event inside the stream is [KeyRefused](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.KeyRefused 'DiGi\.Harness\.Enums\.ErrorCategory\.KeyRefused'), [LimitReached](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.LimitReached 'DiGi\.Harness\.Enums\.ErrorCategory\.LimitReached') or otherwise [UpstreamFault](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.UpstreamFault 'DiGi\.Harness\.Enums\.ErrorCategory\.UpstreamFault'); an answer above [MaxAnswerCharacters](DiGi.Harness.Constants.md#DiGi.Harness.Constants.Default.MaxAnswerCharacters 'DiGi\.Harness\.Constants\.Default\.MaxAnswerCharacters') is [AnswerTooLong](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.AnswerTooLong 'DiGi\.Harness\.Enums\.ErrorCategory\.AnswerTooLong') and is dropped. Error messages quote at most a short part of the upstream body, and keys are removed from it ([WithoutKey\(this string, string\)](DiGi.Harness.md#DiGi.Harness.Query.WithoutKey(thisstring,string) 'DiGi\.Harness\.Query\.WithoutKey\(this string, string\)')). Only a requested cancellation is rethrown.
+
+The client must not follow redirects: .NET would pass the `x-api-key` header and the conversation on to the other address. A redirect is then a failure status like any other.
 
 ```csharp
 public static System.Threading.Tasks.Task<DiGi.Harness.Classes.CompletionResult> CompleteAsync(this System.Net.Http.HttpClient? httpClient, DiGi.Harness.Classes.ProviderConfiguration? providerConfiguration, System.Text.Json.Nodes.JsonObject? body, System.Func<DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task>? func, System.Diagnostics.Stopwatch? stopwatch, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
@@ -384,32 +386,46 @@ The token that cancels the request\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[CompletionResult](DiGi.Harness.Classes.md#DiGi.Harness.Classes.CompletionResult 'DiGi\.Harness\.Classes\.CompletionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The completion result\.
 
-<a name='DiGi.Harness.Modify.ReadServerSentEventsAsync(thisSystem.IO.Stream,System.Func_DiGi.Harness.Classes.ServerSentEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Threading.CancellationToken)'></a>
+<a name='DiGi.Harness.Modify.ReadServerSentEventsAsync(thisSystem.IO.Stream,System.Func_DiGi.Harness.Classes.ServerSentEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,int,long,System.Threading.CancellationToken)'></a>
 
-## Modify\.ReadServerSentEventsAsync\(this Stream, Func\<ServerSentEvent,CancellationToken,Task\>, CancellationToken\) Method
+## Modify\.ReadServerSentEventsAsync\(this Stream, Func\<ServerSentEvent,CancellationToken,Task\>, int, long, CancellationToken\) Method
 
-Reads a `text/event-stream` to its end and hands each event to [func](DiGi.Harness.md#DiGi.Harness.Modify.ReadServerSentEventsAsync(thisSystem.IO.Stream,System.Func_DiGi.Harness.Classes.ServerSentEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Threading.CancellationToken).func 'DiGi\.Harness\.Modify\.ReadServerSentEventsAsync\(this System\.IO\.Stream, System\.Func\<DiGi\.Harness\.Classes\.ServerSentEvent,System\.Threading\.CancellationToken,System\.Threading\.Tasks\.Task\>, System\.Threading\.CancellationToken\)\.func')\.
+Reads a `text/event-stream` to its end and hands each event to [func](DiGi.Harness.md#DiGi.Harness.Modify.ReadServerSentEventsAsync(thisSystem.IO.Stream,System.Func_DiGi.Harness.Classes.ServerSentEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,int,long,System.Threading.CancellationToken).func 'DiGi\.Harness\.Modify\.ReadServerSentEventsAsync\(this System\.IO\.Stream, System\.Func\<DiGi\.Harness\.Classes\.ServerSentEvent,System\.Threading\.CancellationToken,System\.Threading\.Tasks\.Task\>, int, long, System\.Threading\.CancellationToken\)\.func')\.
 
-Follows the SSE format: lines are `field: value`; `data` lines of one event are joined with `\n`; a blank line ends the event; lines starting with `:` are comments. An event without data is skipped. A last event not followed by a blank line is still delivered.
+Follows the SSE format: lines are `field: value` and end with CR, LF or both; `data` lines of one event are joined with `\n`; a blank line ends the event; lines starting with `:` are comments. An event without data is skipped. A last event not followed by a blank line is still delivered.
+
+The limits guard against a stream that never ends: beyond one of them reading stops with an [System\.IO\.InvalidDataException](https://learn.microsoft.com/en-us/dotnet/api/system.io.invaliddataexception 'System\.IO\.InvalidDataException'), after the events before it were delivered.
 
 ```csharp
-public static System.Threading.Tasks.Task<int> ReadServerSentEventsAsync(this System.IO.Stream? stream, System.Func<DiGi.Harness.Classes.ServerSentEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task>? func, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public static System.Threading.Tasks.Task<int> ReadServerSentEventsAsync(this System.IO.Stream? stream, System.Func<DiGi.Harness.Classes.ServerSentEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task>? func, int maxEventCharacters=0, long maxBytes=0L, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.Harness.Modify.ReadServerSentEventsAsync(thisSystem.IO.Stream,System.Func_DiGi.Harness.Classes.ServerSentEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Threading.CancellationToken).stream'></a>
+<a name='DiGi.Harness.Modify.ReadServerSentEventsAsync(thisSystem.IO.Stream,System.Func_DiGi.Harness.Classes.ServerSentEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,int,long,System.Threading.CancellationToken).stream'></a>
 
 `stream` [System\.IO\.Stream](https://learn.microsoft.com/en-us/dotnet/api/system.io.stream 'System\.IO\.Stream')
 
-The response stream\.
+The response stream; it is not disposed\.
 
-<a name='DiGi.Harness.Modify.ReadServerSentEventsAsync(thisSystem.IO.Stream,System.Func_DiGi.Harness.Classes.ServerSentEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Threading.CancellationToken).func'></a>
+<a name='DiGi.Harness.Modify.ReadServerSentEventsAsync(thisSystem.IO.Stream,System.Func_DiGi.Harness.Classes.ServerSentEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,int,long,System.Threading.CancellationToken).func'></a>
 
 `func` [System\.Func&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-3 'System\.Func\`3')[ServerSentEvent](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ServerSentEvent 'DiGi\.Harness\.Classes\.ServerSentEvent')[,](https://learn.microsoft.com/en-us/dotnet/api/system.func-3 'System\.Func\`3')[System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')[,](https://learn.microsoft.com/en-us/dotnet/api/system.func-3 'System\.Func\`3')[System\.Threading\.Tasks\.Task](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task 'System\.Threading\.Tasks\.Task')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-3 'System\.Func\`3')
 
 The handler called for every event, in order\.
 
-<a name='DiGi.Harness.Modify.ReadServerSentEventsAsync(thisSystem.IO.Stream,System.Func_DiGi.Harness.Classes.ServerSentEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.Harness.Modify.ReadServerSentEventsAsync(thisSystem.IO.Stream,System.Func_DiGi.Harness.Classes.ServerSentEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,int,long,System.Threading.CancellationToken).maxEventCharacters'></a>
+
+`maxEventCharacters` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The maximum number of characters of one event or one line; zero or less sets no limit\.
+
+<a name='DiGi.Harness.Modify.ReadServerSentEventsAsync(thisSystem.IO.Stream,System.Func_DiGi.Harness.Classes.ServerSentEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,int,long,System.Threading.CancellationToken).maxBytes'></a>
+
+`maxBytes` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The maximum number of bytes of the whole stream, comments included; zero or less sets no limit\.
+
+<a name='DiGi.Harness.Modify.ReadServerSentEventsAsync(thisSystem.IO.Stream,System.Func_DiGi.Harness.Classes.ServerSentEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,int,long,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -429,7 +445,7 @@ Events are handed to [func](DiGi.Harness.md#DiGi.Harness.Modify.RunTurnAsync(thi
 
 <b>Iteration limit.</b> After [MaxToolIterations](DiGi.Harness.Classes.md#DiGi.Harness.Classes.RunOptions.MaxToolIterations 'DiGi\.Harness\.Classes\.RunOptions\.MaxToolIterations') steps in which the model called tools, it gets one more step (so [Steps](DiGi.Harness.Classes.md#DiGi.Harness.Classes.TurnResult.Steps 'DiGi\.Harness\.Classes\.TurnResult\.Steps') is the limit plus one) with the tools still offered but tool use turned off ([None](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ToolChoice.None 'DiGi\.Harness\.Enums\.ToolChoice\.None')) and [FinalStepPrompt](DiGi.Harness.Constants.md#DiGi.Harness.Constants.Default.FinalStepPrompt 'DiGi\.Harness\.Constants\.Default\.FinalStepPrompt') appended to the system prompt; that request's prompt differs from the cached one. A text answer ends the turn without an error. When that step fails at the provider, or the model calls a tool anyway, the turn ends with [MaxToolIterations](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.MaxToolIterations 'DiGi\.Harness\.Enums\.ErrorCategory\.MaxToolIterations'); a refusal or a cut-off answer keeps its own category.
 
-The conversation never ends with an unanswered tool call: tool calls the loop does not run (output cut off, a refusal, a tool call in the final step, a cancellation) get error results. Tool calls of one step run in parallel and their results go back in one message. A tool input that is not a JSON object, or lacks a property the schema requires, is answered with an error result without running the tool. Results longer than [MaxToolResultCharacters](DiGi.Harness.Classes.md#DiGi.Harness.Classes.RunOptions.MaxToolResultCharacters 'DiGi\.Harness\.Classes\.RunOptions\.MaxToolResultCharacters') are truncated with a note. Only a requested cancellation is rethrown.
+The conversation never ends with an unanswered tool call: tool calls the loop does not run (output cut off, a refusal, a tool call in the final step, a cancellation) get error results. Tool calls of one step run in parallel and their results go back in one message; calls beyond [MaxToolCallsPerStep](DiGi.Harness.Constants.md#DiGi.Harness.Constants.Default.MaxToolCallsPerStep 'DiGi\.Harness\.Constants\.Default\.MaxToolCallsPerStep') in one step are not run, emit no events and get an error result. A tool input that is not a JSON object, or lacks a property the schema requires, is answered with an error result without running the tool. Results longer than [MaxToolResultCharacters](DiGi.Harness.Classes.md#DiGi.Harness.Classes.RunOptions.MaxToolResultCharacters 'DiGi\.Harness\.Classes\.RunOptions\.MaxToolResultCharacters') are truncated with a note. Only a requested cancellation is rethrown.
 
 ```csharp
 public static System.Threading.Tasks.Task<DiGi.Harness.Classes.TurnResult> RunTurnAsync(this DiGi.Harness.Classes.Conversation? conversation, System.Net.Http.HttpClient? httpClient, DiGi.Harness.Classes.ProviderConfiguration? providerConfiguration, System.Collections.Generic.IEnumerable<DiGi.Harness.Interfaces.ITool>? tools, DiGi.Harness.Classes.RunOptions? runOptions, System.Func<DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task>? func, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
@@ -586,6 +602,56 @@ The provider\.
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The API key, or null when none is configured \(a local server\)\.
 
+<a name='DiGi.Harness.Query.Characters(thisDiGi.Harness.Classes.CompletionState)'></a>
+
+## Query\.Characters\(this CompletionState\) Method
+
+Counts the characters a streamed response holds so far: text, thinking, tool names and inputs, signatures and redacted data of all its blocks\.
+
+```csharp
+public static long Characters(this DiGi.Harness.Classes.CompletionState? completionState);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Query.Characters(thisDiGi.Harness.Classes.CompletionState).completionState'></a>
+
+`completionState` [CompletionState](DiGi.Harness.Classes.md#DiGi.Harness.Classes.CompletionState 'DiGi\.Harness\.Classes\.CompletionState')
+
+The response state\.
+
+#### Returns
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')  
+The number of characters; zero when [completionState](DiGi.Harness.md#DiGi.Harness.Query.Characters(thisDiGi.Harness.Classes.CompletionState).completionState 'DiGi\.Harness\.Query\.Characters\(this DiGi\.Harness\.Classes\.CompletionState\)\.completionState') is null\.
+
+<a name='DiGi.Harness.Query.ErrorCategory(thisstring,int)'></a>
+
+## Query\.ErrorCategory\(this string, int\) Method
+
+Tells a refused key and a used\-up limit apart from the other errors of a model provider\.
+
+The status alone is not enough: Anthropic answers 400 when a spending limit set by the account owner is reached, Google answers 400 for an invalid key, and 403 also means a region or a content rule. The error's text is therefore searched for the providers' own codes and phrases. A status of 500 or more is always [UpstreamFault](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.UpstreamFault 'DiGi\.Harness\.Enums\.ErrorCategory\.UpstreamFault').
+
+```csharp
+public static DiGi.Harness.Enums.ErrorCategory ErrorCategory(this string? error, int statusCode);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Query.ErrorCategory(thisstring,int).error'></a>
+
+`error` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The error body or the error object of a stream, as text\.
+
+<a name='DiGi.Harness.Query.ErrorCategory(thisstring,int).statusCode'></a>
+
+`statusCode` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The HTTP status, or zero when the error arrived inside a stream\.
+
+#### Returns
+[ErrorCategory](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory 'DiGi\.Harness\.Enums\.ErrorCategory')  
+[KeyRefused](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.KeyRefused 'DiGi\.Harness\.Enums\.ErrorCategory\.KeyRefused'), [LimitReached](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.LimitReached 'DiGi\.Harness\.Enums\.ErrorCategory\.LimitReached') or [UpstreamFault](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.UpstreamFault 'DiGi\.Harness\.Enums\.ErrorCategory\.UpstreamFault')\.
+
 <a name='DiGi.Harness.Query.Export(thisDiGi.Harness.Classes.Conversation,DiGi.Harness.Enums.ExportMode)'></a>
 
 ## Query\.Export\(this Conversation, ExportMode\) Method
@@ -694,7 +760,7 @@ True when the user may chat\.
 
 Checks that a provider can be called: enabled, with a protocol, an absolute HTTP\(S\) base URI, a model and a name\.
 
-The key is not checked: a local server needs none, and a provider that needs one answers 401, reported as an upstream fault.
+The key is not checked: a local server needs none, and a provider that needs one answers 401, reported as [KeyRefused](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.KeyRefused 'DiGi\.Harness\.Enums\.ErrorCategory\.KeyRefused').
 
 ```csharp
 public static bool IsUsable(this DiGi.Harness.Classes.ProviderConfiguration? providerConfiguration);
@@ -902,3 +968,65 @@ The maximum length of the line, ellipsis included; values below 10 use 10\.
 #### Returns
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The summary line, or null when the text is empty\.
+
+<a name='DiGi.Harness.Query.TextAsync(thisSystem.Net.Http.HttpContent,int,System.Threading.CancellationToken)'></a>
+
+## Query\.TextAsync\(this HttpContent, int, CancellationToken\) Method
+
+Reads the start of an HTTP body as UTF\-8 text and leaves the rest unread, so that an endless body cannot fill the memory\.
+
+```csharp
+public static System.Threading.Tasks.Task<string> TextAsync(this System.Net.Http.HttpContent? httpContent, int maxBytes, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Harness.Query.TextAsync(thisSystem.Net.Http.HttpContent,int,System.Threading.CancellationToken).httpContent'></a>
+
+`httpContent` [System\.Net\.Http\.HttpContent](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpcontent 'System\.Net\.Http\.HttpContent')
+
+The body\.
+
+<a name='DiGi.Harness.Query.TextAsync(thisSystem.Net.Http.HttpContent,int,System.Threading.CancellationToken).maxBytes'></a>
+
+`maxBytes` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The maximum number of bytes read\.
+
+<a name='DiGi.Harness.Query.TextAsync(thisSystem.Net.Http.HttpContent,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the reading\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The text; empty when there is no body or [maxBytes](DiGi.Harness.md#DiGi.Harness.Query.TextAsync(thisSystem.Net.Http.HttpContent,int,System.Threading.CancellationToken).maxBytes 'DiGi\.Harness\.Query\.TextAsync\(this System\.Net\.Http\.HttpContent, int, System\.Threading\.CancellationToken\)\.maxBytes') is zero or less\.
+
+<a name='DiGi.Harness.Query.WithoutKey(thisstring,string)'></a>
+
+## Query\.WithoutKey\(this string, string\) Method
+
+Returns a text of a model provider with the API key, and anything that looks like one, replaced by [Replacement](DiGi.Harness.Constants.md#DiGi.Harness.Constants.ApiKey.Replacement 'DiGi\.Harness\.Constants\.ApiKey\.Replacement')\.
+
+Some providers repeat the key in an error, whole, masked or cut. Removed are: the key itself; any word that shares [FragmentCharacters](DiGi.Harness.Constants.md#DiGi.Harness.Constants.ApiKey.FragmentCharacters 'DiGi\.Harness\.Constants\.ApiKey\.FragmentCharacters') or more consecutive characters with it; a word shortened with dots that keeps its start or its end; a word masked with asterisks or bullets; and a word starting with one of [Prefixes](DiGi.Harness.Constants.md#DiGi.Harness.Constants.ApiKey.Prefixes 'DiGi\.Harness\.Constants\.ApiKey\.Prefixes'). Apply it before cutting the text, so that no part of a key is left at the end.
+
+```csharp
+public static string? WithoutKey(this string? text, string? key);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Query.WithoutKey(thisstring,string).text'></a>
+
+`text` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The text\.
+
+<a name='DiGi.Harness.Query.WithoutKey(thisstring,string).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The key used for the request, or null when there was none\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The text without keys, or null when [text](DiGi.Harness.md#DiGi.Harness.Query.WithoutKey(thisstring,string).text 'DiGi\.Harness\.Query\.WithoutKey\(this string, string\)\.text') is null\.

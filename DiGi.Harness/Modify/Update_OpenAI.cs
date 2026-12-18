@@ -25,7 +25,11 @@ namespace DiGi.Harness
 
             if (jsonObject["error"] is JsonNode jsonNode_Error)
             {
-                completionState.ErrorMessage = Text(jsonNode_Error["message"]) ?? jsonNode_Error.ToJsonString();
+                // Some local servers send the error as a plain string instead of an object.
+                JsonObject? jsonObject_Error = jsonNode_Error as JsonObject;
+                completionState.ErrorMessage = Text(jsonObject_Error?["message"]) ?? Text(jsonNode_Error) ?? jsonNode_Error.ToJsonString();
+                completionState.ErrorJson = jsonNode_Error.ToJsonString();
+                completionState.ErrorStatusCode = Integer(jsonObject_Error?["code"]);
             }
 
             if (jsonObject["usage"] is JsonObject jsonObject_Usage)
