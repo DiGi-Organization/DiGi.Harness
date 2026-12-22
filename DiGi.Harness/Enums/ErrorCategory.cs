@@ -54,5 +54,15 @@ namespace DiGi.Harness.Enums
         /// The answer was larger than the harness accepts and was dropped.
         /// </summary>
         AnswerTooLong,
+
+        /// <summary>
+        /// The account's own daily limit at the host is used up, as opposed to a limit at the provider (<see cref="LimitReached"/>).
+        /// </summary>
+        DailyLimit,
+
+        /// <summary>
+        /// The provider no longer offers the model, or never did.
+        /// </summary>
+        ModelNotFound,
     }
 }

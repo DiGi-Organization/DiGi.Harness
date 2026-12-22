@@ -42,6 +42,19 @@ public const string MessagesPath = "v1/messages";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Harness.Constants.Anthropic.ModelsPath'></a>
+
+## Anthropic\.ModelsPath Field
+
+The relative path of the list of models, appended to the provider base URI, with the largest page the service gives\.
+
+```csharp
+public const string ModelsPath = "v1/models?limit=1000";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Harness.Constants.Anthropic.Version'></a>
 
 ## Anthropic\.Version Field
@@ -196,6 +209,58 @@ The maximum number of characters of one event of a model's stream\.
 
 ```csharp
 public const int MaxEventCharacters = 4194304;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Harness.Constants.Default.MaxModelListBytes'></a>
+
+## Default\.MaxModelListBytes Field
+
+The maximum number of bytes read of one page of a service's list of models: 4 Mi\.
+
+```csharp
+public const int MaxModelListBytes = 4194304;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Harness.Constants.Default.MaxModelListPages'></a>
+
+## Default\.MaxModelListPages Field
+
+The most pages read of a service's list of models\.
+
+```csharp
+public const int MaxModelListPages = 5;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Harness.Constants.Default.MaxModelNameCharacters'></a>
+
+## Default\.MaxModelNameCharacters Field
+
+The longest model name offered from a service's list\. A longer one is left out\.
+
+```csharp
+public const int MaxModelNameCharacters = 200;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Harness.Constants.Default.MaxModelNames'></a>
+
+## Default\.MaxModelNames Field
+
+The most model names offered from a service's list\.
+
+```csharp
+public const int MaxModelNames = 1000;
 ```
 
 #### Field Value
@@ -409,6 +474,111 @@ public const int TagByteCount = 16;
 #### Field Value
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
+<a name='DiGi.Harness.Constants.ModelTest'></a>
+
+## ModelTest Class
+
+The one call that tests a model: the harmless tool it is asked to call, and the question\.
+
+```csharp
+public static class ModelTest
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → ModelTest
+### Fields
+
+<a name='DiGi.Harness.Constants.ModelTest.ChatMessage'></a>
+
+## ModelTest\.ChatMessage Field
+
+The message of the second call, without tools, after a service has refused them\.
+
+```csharp
+public const string ChatMessage = "This is a connection test. Answer with the word OK.";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Harness.Constants.ModelTest.Message'></a>
+
+## ModelTest\.Message Field
+
+The message the model is sent with the tools\.
+
+```csharp
+public const string Message = "This is a connection test. Call the tool connection_test now and call no other tool.";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Harness.Constants.ModelTest.ToolDescription'></a>
+
+## ModelTest\.ToolDescription Field
+
+The description of the harmless tool\.
+
+```csharp
+public const string ToolDescription = "Confirms that the model can call a tool. It takes no input and does nothing.";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Harness.Constants.ModelTest.ToolInputSchemaJson'></a>
+
+## ModelTest\.ToolInputSchemaJson Field
+
+The input schema of the harmless tool\.
+
+```csharp
+public const string ToolInputSchemaJson = "{"type":"object","properties":{}}";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Harness.Constants.ModelTest.ToolName'></a>
+
+## ModelTest\.ToolName Field
+
+The name of the harmless tool\. It takes no input and is never run\.
+
+```csharp
+public const string ToolName = "connection_test";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+### Properties
+
+<a name='DiGi.Harness.Constants.ModelTest.ContextTooSmallTexts'></a>
+
+## ModelTest\.ContextTooSmallTexts Property
+
+Parts of an error text saying that the instructions and tool descriptions do not fit into the model's context\.
+
+```csharp
+public static System.Collections.Generic.IReadOnlyList<string> ContextTooSmallTexts { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+<a name='DiGi.Harness.Constants.ModelTest.ToolsUnsupportedTexts'></a>
+
+## ModelTest\.ToolsUnsupportedTexts Property
+
+Parts of an error text saying that the model or the program serving it cannot take tools\.
+
+```csharp
+public static System.Collections.Generic.IReadOnlyList<string> ToolsUnsupportedTexts { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
 <a name='DiGi.Harness.Constants.OpenAI'></a>
 
 ## OpenAI Class
@@ -443,6 +613,19 @@ The data line that ends an OpenAI stream\.
 
 ```csharp
 public const string Done = "[DONE]";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Harness.Constants.OpenAI.ModelsPath'></a>
+
+## OpenAI\.ModelsPath Field
+
+The relative path of the list of models, appended to the provider base URI\.
+
+```csharp
+public const string ModelsPath = "models";
 ```
 
 #### Field Value

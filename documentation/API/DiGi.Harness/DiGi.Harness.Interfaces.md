@@ -73,6 +73,8 @@ Derived
 ↳ [Message](DiGi.Harness.Classes.md#DiGi.Harness.Classes.Message 'DiGi\.Harness\.Classes\.Message')  
 ↳ [ModelKeySecret](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelKeySecret 'DiGi\.Harness\.Classes\.ModelKeySecret')  
 ↳ [ModelKeySecrets](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelKeySecrets 'DiGi\.Harness\.Classes\.ModelKeySecrets')  
+↳ [ModelNamesResult](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelNamesResult 'DiGi\.Harness\.Classes\.ModelNamesResult')  
+↳ [ModelTestResult](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelTestResult 'DiGi\.Harness\.Classes\.ModelTestResult')  
 ↳ [ProviderConfiguration](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ProviderConfiguration 'DiGi\.Harness\.Classes\.ProviderConfiguration')  
 ↳ [RunOptions](DiGi.Harness.Classes.md#DiGi.Harness.Classes.RunOptions 'DiGi\.Harness\.Classes\.RunOptions')  
 ↳ [ServerSentEvent](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ServerSentEvent 'DiGi\.Harness\.Classes\.ServerSentEvent')  

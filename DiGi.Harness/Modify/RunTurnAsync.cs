@@ -27,9 +27,18 @@ namespace DiGi.Harness
         /// <param name="tools">The tools offered to the model, or null for none.</param>
         /// <param name="runOptions">The system prompt and limits, or null for the defaults.</param>
         /// <param name="func">The handler receiving the turn's events, or null.</param>
+        /// <param name="func_Usage">Called with the tokens of every model request, or null. It answers null to go on, or the message the turn is to be stopped with, as when a daily budget is used up: tool calls still waiting then get error results and the turn ends with <see cref="ErrorCategory.DailyLimit"/>. A text answer that needs no further request is kept and ends the turn without an error.</param>
         /// <param name="cancellationToken">The token that cancels the turn.</param>
         /// <returns>The outcome of the turn.</returns>
-        public static async Task<TurnResult> RunTurnAsync(this Conversation? conversation, HttpClient? httpClient, ProviderConfiguration? providerConfiguration, IEnumerable<ITool>? tools, RunOptions? runOptions, Func<HarnessEvent, CancellationToken, Task>? func, CancellationToken cancellationToken = default)
+        public static async Task<TurnResult> RunTurnAsync(
+            this Conversation? conversation,
+            HttpClient? httpClient,
+            ProviderConfiguration? providerConfiguration,
+            IEnumerable<ITool>? tools,
+            RunOptions? runOptions,
+            Func<HarnessEvent, CancellationToken, Task>? func,
+            Func<Usage, CancellationToken, Task<string?>>? func_Usage = null,
+            CancellationToken cancellationToken = default)
         {
             Stopwatch stopwatch = Stopwatch.StartNew();
             using SemaphoreSlim semaphoreSlim = new(1, 1);
@@ -61,6 +70,7 @@ namespace DiGi.Harness
             StopReason stopReason = StopReason.Undefined;
             ErrorCategory errorCategory = ErrorCategory.Undefined;
             string? errorMessage = null;
+            int? retryAfterSeconds = null;
 
             if (conversation is null || httpClient is null || providerConfiguration is null || !Query.IsUsable(providerConfiguration))
             {
@@ -94,6 +104,7 @@ namespace DiGi.Harness
                     CompletionResult completionResult = await httpClient.CompleteAsync(providerConfiguration, body, (harnessEvent, cancellationToken_Event) => EmitAsync(harnessEvent), stopwatch, cancellationToken).ConfigureAwait(false);
 
                     stopReason = completionResult.StopReason;
+                    string? message_Stop = null;
                     if (completionResult.Usage is Usage usage)
                     {
                         inputTokens += usage.InputTokens;
@@ -101,12 +112,18 @@ namespace DiGi.Harness
                         cacheReadInputTokens += usage.CacheReadInputTokens;
                         cacheCreationInputTokens += usage.CacheCreationInputTokens;
                         await EmitAsync(new UsageEvent(usage, Milliseconds())).ConfigureAwait(false);
+
+                        if (func_Usage is not null)
+                        {
+                            message_Stop = await func_Usage(usage, cancellationToken).ConfigureAwait(false);
+                        }
                     }
 
                     if (completionResult.ErrorCategory != ErrorCategory.Undefined || completionResult.Message is null)
                     {
                         errorCategory = completionResult.ErrorCategory == ErrorCategory.Undefined ? ErrorCategory.UpstreamFault : completionResult.ErrorCategory;
                         errorMessage = completionResult.ErrorMessage ?? "The model provider returned no message.";
+                        retryAfterSeconds = completionResult.RetryAfterSeconds;
 
                         if (finalStep)
                         {
@@ -152,6 +169,12 @@ namespace DiGi.Harness
                         // The provider ignored tool_choice: none (some OpenAI-compatible servers do).
                         errorCategory = ErrorCategory.MaxToolIterations;
                         errorMessage = errorMessage_MaxToolIterations;
+                    }
+
+                    if (errorCategory == ErrorCategory.Undefined && message_Stop is not null)
+                    {
+                        errorCategory = ErrorCategory.DailyLimit;
+                        errorMessage = message_Stop;
                     }
 
                     if (errorCategory != ErrorCategory.Undefined)
@@ -203,7 +226,7 @@ namespace DiGi.Harness
 
             if (errorCategory != ErrorCategory.Undefined)
             {
-                await EmitAsync(new ErrorEvent(errorCategory, errorMessage, Milliseconds())).ConfigureAwait(false);
+                await EmitAsync(new ErrorEvent(errorCategory, errorMessage, Milliseconds(), retryAfterSeconds)).ConfigureAwait(false);
             }
 
             await EmitAsync(new TurnCompletedEvent(turnResult, Milliseconds())).ConfigureAwait(false);

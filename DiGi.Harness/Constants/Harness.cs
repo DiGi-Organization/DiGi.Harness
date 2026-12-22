@@ -60,6 +60,11 @@ namespace DiGi.Harness.Constants
         public const string MessagesPath = "v1/messages";
 
         /// <summary>
+        /// The relative path of the list of models, appended to the provider base URI, with the largest page the service gives.
+        /// </summary>
+        public const string ModelsPath = "v1/models?limit=1000";
+
+        /// <summary>
         /// The value of the <c>anthropic-version</c> header.
         /// </summary>
         public const string Version = "2023-06-01";
@@ -81,6 +86,11 @@ namespace DiGi.Harness.Constants
         public const string ChatCompletionsPath = "chat/completions";
 
         /// <summary>
+        /// The relative path of the list of models, appended to the provider base URI.
+        /// </summary>
+        public const string ModelsPath = "models";
+
+        /// <summary>
         /// The data line that ends an OpenAI stream.
         /// </summary>
         public const string Done = "[DONE]";
@@ -100,6 +110,47 @@ namespace DiGi.Harness.Constants
         /// The tool calling one WebAPI operation.
         /// </summary>
         public const string CallEndpoint = "call_endpoint";
+    }
+
+    /// <summary>
+    /// The one call that tests a model: the harmless tool it is asked to call, and the question.
+    /// </summary>
+    public static class ModelTest
+    {
+        /// <summary>
+        /// The name of the harmless tool. It takes no input and is never run.
+        /// </summary>
+        public const string ToolName = "connection_test";
+
+        /// <summary>
+        /// The description of the harmless tool.
+        /// </summary>
+        public const string ToolDescription = "Confirms that the model can call a tool. It takes no input and does nothing.";
+
+        /// <summary>
+        /// The input schema of the harmless tool.
+        /// </summary>
+        public const string ToolInputSchemaJson = "{\"type\":\"object\",\"properties\":{}}";
+
+        /// <summary>
+        /// The message the model is sent with the tools.
+        /// </summary>
+        public const string Message = "This is a connection test. Call the tool connection_test now and call no other tool.";
+
+        /// <summary>
+        /// The message of the second call, without tools, after a service has refused them.
+        /// </summary>
+        public const string ChatMessage = "This is a connection test. Answer with the word OK.";
+
+        /// <summary>
+        /// Parts of an error text saying that the instructions and tool descriptions do not fit into the model's context.
+        /// </summary>
+        public static IReadOnlyList<string> ContextTooSmallTexts { get; } = ["context length", "context_length", "context window", "maximum context", "exceeds the context", "exceeds the available context", "context size", "n_ctx", "prompt is too long", "input is too long", "input token count", "too many tokens"];
+
+        /// <summary>
+        /// Parts of an error text saying that the model or the program serving it cannot take tools.
+        /// </summary>
+        public static IReadOnlyList<string> ToolsUnsupportedTexts { get; } = ["does not support tools", "does not support tool", "support tool use", "tools is not supported", "tools are not supported", "tool use is not supported", "function calling is not", "does not support function"];
     }
 
     /// <summary>
@@ -192,5 +243,25 @@ namespace DiGi.Harness.Constants
         /// The maximum number of characters of an operation summary in the OpenAPI index.
         /// </summary>
         public const int MaxSummaryCharacters = 160;
+
+        /// <summary>
+        /// The longest model name offered from a service's list. A longer one is left out.
+        /// </summary>
+        public const int MaxModelNameCharacters = 200;
+
+        /// <summary>
+        /// The most model names offered from a service's list.
+        /// </summary>
+        public const int MaxModelNames = 1000;
+
+        /// <summary>
+        /// The maximum number of bytes read of one page of a service's list of models: 4 Mi.
+        /// </summary>
+        public const int MaxModelListBytes = 4 * 1024 * 1024;
+
+        /// <summary>
+        /// The most pages read of a service's list of models.
+        /// </summary>
+        public const int MaxModelListPages = 5;
     }
 }

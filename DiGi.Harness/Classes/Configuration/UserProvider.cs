@@ -27,6 +27,12 @@ namespace DiGi.Harness.Classes
         [JsonInclude, JsonPropertyName(nameof(KeyUri))]
         private readonly string? keyUri;
 
+        [JsonInclude, JsonPropertyName(nameof(MaxTokens))]
+        private readonly int maxTokens;
+
+        [JsonInclude, JsonPropertyName(nameof(ReplayReasoning))]
+        private readonly bool replayReasoning;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="UserProvider"/> class.
         /// </summary>
@@ -35,13 +41,17 @@ namespace DiGi.Harness.Classes
         /// <param name="protocol">The wire protocol.</param>
         /// <param name="baseUri">The base URI, in the form described at <see cref="ProviderConfiguration.BaseUri"/>.</param>
         /// <param name="keyUri">The page of the service where a user creates a key.</param>
-        public UserProvider(string? name, string? displayName, Protocol protocol, string? baseUri, string? keyUri)
+        /// <param name="maxTokens">The maximum number of output tokens of one request; 0 uses the default. For a service whose models refuse the default.</param>
+        /// <param name="replayReasoning">Whether the reasoning of earlier turns is sent back, as some OpenAI-compatible services require (see <see cref="ProviderConfiguration.ReplayReasoning"/>).</param>
+        public UserProvider(string? name, string? displayName, Protocol protocol, string? baseUri, string? keyUri, int maxTokens, bool replayReasoning)
         {
             this.name = name;
             this.displayName = displayName;
             this.protocol = protocol;
             this.baseUri = baseUri;
             this.keyUri = keyUri;
+            this.maxTokens = maxTokens;
+            this.replayReasoning = replayReasoning;
         }
 
         /// <summary>
@@ -58,6 +68,8 @@ namespace DiGi.Harness.Classes
                 protocol = userProvider.protocol;
                 baseUri = userProvider.baseUri;
                 keyUri = userProvider.keyUri;
+                maxTokens = userProvider.maxTokens;
+                replayReasoning = userProvider.replayReasoning;
             }
         }
 
@@ -99,5 +111,17 @@ namespace DiGi.Harness.Classes
         /// </summary>
         [JsonIgnore]
         public string? KeyUri => keyUri;
+
+        /// <summary>
+        /// Gets the maximum number of output tokens of one request; 0 uses the default.
+        /// </summary>
+        [JsonIgnore]
+        public int MaxTokens => maxTokens;
+
+        /// <summary>
+        /// Gets a value indicating whether the reasoning of earlier turns is sent back.
+        /// </summary>
+        [JsonIgnore]
+        public bool ReplayReasoning => replayReasoning;
     }
 }

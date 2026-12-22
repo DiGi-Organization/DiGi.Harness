@@ -15,17 +15,22 @@ namespace DiGi.Harness.Classes
         [JsonInclude, JsonPropertyName(nameof(Message))]
         private readonly string? message;
 
+        [JsonInclude, JsonPropertyName(nameof(RetryAfterSeconds))]
+        private readonly int? retryAfterSeconds;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="ErrorEvent"/> class.
         /// </summary>
         /// <param name="errorCategory">Why the turn failed.</param>
         /// <param name="message">A short, key-free description.</param>
         /// <param name="elapsedMilliseconds">The time elapsed since the turn started, in milliseconds.</param>
-        public ErrorEvent(ErrorCategory errorCategory, string? message, double elapsedMilliseconds)
+        /// <param name="retryAfterSeconds">How long the provider asks to wait before the next request, in seconds, when it says so.</param>
+        public ErrorEvent(ErrorCategory errorCategory, string? message, double elapsedMilliseconds, int? retryAfterSeconds = null)
             : base(elapsedMilliseconds)
         {
             this.errorCategory = errorCategory;
             this.message = message;
+            this.retryAfterSeconds = retryAfterSeconds;
         }
 
         /// <summary>
@@ -39,6 +44,7 @@ namespace DiGi.Harness.Classes
             {
                 errorCategory = errorEvent.errorCategory;
                 message = errorEvent.message;
+                retryAfterSeconds = errorEvent.retryAfterSeconds;
             }
         }
 
@@ -62,5 +68,11 @@ namespace DiGi.Harness.Classes
         /// </summary>
         [JsonIgnore]
         public string? Message => message;
+
+        /// <summary>
+        /// Gets how long the provider asks to wait before the next request, in seconds, when it says so.
+        /// </summary>
+        [JsonIgnore]
+        public int? RetryAfterSeconds => retryAfterSeconds;
     }
 }

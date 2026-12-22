@@ -88,7 +88,12 @@ namespace DiGi.Harness
 
                     ErrorCategory errorCategory = Query.ErrorCategory(text, statusCode);
                     Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "Harness: provider {Provider} answered {StatusCode} ({ErrorCategory}).", providerConfiguration.Name ?? string.Empty, statusCode, errorCategory);
-                    return new CompletionResult(null, StopReason.Undefined, null, errorCategory, string.Concat(ErrorTitle(errorCategory, "The model provider answered with an error"), " (", statusCode.ToString(System.Globalization.CultureInfo.InvariantCulture), "): ", message));
+
+                    // Retry-After is either a number of seconds or a moment.
+                    TimeSpan? timeSpan = httpResponseMessage.Headers.RetryAfter?.Delta ?? (httpResponseMessage.Headers.RetryAfter?.Date - DateTimeOffset.UtcNow);
+                    int? retryAfterSeconds = timeSpan is TimeSpan timeSpan_Temp && timeSpan_Temp > TimeSpan.Zero && timeSpan_Temp.TotalSeconds <= int.MaxValue ? (int)Math.Ceiling(timeSpan_Temp.TotalSeconds) : null;
+
+                    return new CompletionResult(null, StopReason.Undefined, null, errorCategory, string.Concat(ErrorTitle(errorCategory, "The model provider answered with an error"), " (", statusCode.ToString(System.Globalization.CultureInfo.InvariantCulture), "): ", message), retryAfterSeconds);
                 }
 
                 CompletionState completionState = new(providerConfiguration.Protocol);
@@ -169,6 +174,7 @@ namespace DiGi.Harness
                 {
                     ErrorCategory.KeyRefused => "The model provider refused the key",
                     ErrorCategory.LimitReached => "The limit or the credit at the model provider is used up",
+                    ErrorCategory.ModelNotFound => "The model provider does not offer this model",
                     _ => title,
                 };
             }

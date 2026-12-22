@@ -128,46 +128,52 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 Implements [IHarnessObject](DiGi.Harness.Interfaces.md#DiGi.Harness.Interfaces.IHarnessObject 'DiGi\.Harness\.Interfaces\.IHarnessObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.IResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iresult 'DiGi\.Core\.Interfaces\.IResult')
 ### Constructors
 
-<a name='DiGi.Harness.Classes.CompletionResult.CompletionResult(DiGi.Harness.Classes.Message,DiGi.Harness.Enums.StopReason,DiGi.Harness.Classes.Usage,DiGi.Harness.Enums.ErrorCategory,string)'></a>
+<a name='DiGi.Harness.Classes.CompletionResult.CompletionResult(DiGi.Harness.Classes.Message,DiGi.Harness.Enums.StopReason,DiGi.Harness.Classes.Usage,DiGi.Harness.Enums.ErrorCategory,string,System.Nullable_int_)'></a>
 
-## CompletionResult\(Message, StopReason, Usage, ErrorCategory, string\) Constructor
+## CompletionResult\(Message, StopReason, Usage, ErrorCategory, string, Nullable\<int\>\) Constructor
 
 Initializes a new instance of the [CompletionResult](DiGi.Harness.Classes.md#DiGi.Harness.Classes.CompletionResult 'DiGi\.Harness\.Classes\.CompletionResult') class\.
 
 ```csharp
-public CompletionResult(DiGi.Harness.Classes.Message? message, DiGi.Harness.Enums.StopReason stopReason, DiGi.Harness.Classes.Usage? usage, DiGi.Harness.Enums.ErrorCategory errorCategory, string? errorMessage);
+public CompletionResult(DiGi.Harness.Classes.Message? message, DiGi.Harness.Enums.StopReason stopReason, DiGi.Harness.Classes.Usage? usage, DiGi.Harness.Enums.ErrorCategory errorCategory, string? errorMessage, System.Nullable<int> retryAfterSeconds=null);
 ```
 #### Parameters
 
-<a name='DiGi.Harness.Classes.CompletionResult.CompletionResult(DiGi.Harness.Classes.Message,DiGi.Harness.Enums.StopReason,DiGi.Harness.Classes.Usage,DiGi.Harness.Enums.ErrorCategory,string).message'></a>
+<a name='DiGi.Harness.Classes.CompletionResult.CompletionResult(DiGi.Harness.Classes.Message,DiGi.Harness.Enums.StopReason,DiGi.Harness.Classes.Usage,DiGi.Harness.Enums.ErrorCategory,string,System.Nullable_int_).message'></a>
 
 `message` [Message](DiGi.Harness.Classes.md#DiGi.Harness.Classes.Message 'DiGi\.Harness\.Classes\.Message')
 
 The assistant message, or null when the request failed\.
 
-<a name='DiGi.Harness.Classes.CompletionResult.CompletionResult(DiGi.Harness.Classes.Message,DiGi.Harness.Enums.StopReason,DiGi.Harness.Classes.Usage,DiGi.Harness.Enums.ErrorCategory,string).stopReason'></a>
+<a name='DiGi.Harness.Classes.CompletionResult.CompletionResult(DiGi.Harness.Classes.Message,DiGi.Harness.Enums.StopReason,DiGi.Harness.Classes.Usage,DiGi.Harness.Enums.ErrorCategory,string,System.Nullable_int_).stopReason'></a>
 
 `stopReason` [StopReason](DiGi.Harness.Enums.md#DiGi.Harness.Enums.StopReason 'DiGi\.Harness\.Enums\.StopReason')
 
 The stop reason\.
 
-<a name='DiGi.Harness.Classes.CompletionResult.CompletionResult(DiGi.Harness.Classes.Message,DiGi.Harness.Enums.StopReason,DiGi.Harness.Classes.Usage,DiGi.Harness.Enums.ErrorCategory,string).usage'></a>
+<a name='DiGi.Harness.Classes.CompletionResult.CompletionResult(DiGi.Harness.Classes.Message,DiGi.Harness.Enums.StopReason,DiGi.Harness.Classes.Usage,DiGi.Harness.Enums.ErrorCategory,string,System.Nullable_int_).usage'></a>
 
 `usage` [Usage](DiGi.Harness.Classes.md#DiGi.Harness.Classes.Usage 'DiGi\.Harness\.Classes\.Usage')
 
 The token usage\.
 
-<a name='DiGi.Harness.Classes.CompletionResult.CompletionResult(DiGi.Harness.Classes.Message,DiGi.Harness.Enums.StopReason,DiGi.Harness.Classes.Usage,DiGi.Harness.Enums.ErrorCategory,string).errorCategory'></a>
+<a name='DiGi.Harness.Classes.CompletionResult.CompletionResult(DiGi.Harness.Classes.Message,DiGi.Harness.Enums.StopReason,DiGi.Harness.Classes.Usage,DiGi.Harness.Enums.ErrorCategory,string,System.Nullable_int_).errorCategory'></a>
 
 `errorCategory` [ErrorCategory](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory 'DiGi\.Harness\.Enums\.ErrorCategory')
 
 Why the request failed, or [Undefined](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.Undefined 'DiGi\.Harness\.Enums\.ErrorCategory\.Undefined')\.
 
-<a name='DiGi.Harness.Classes.CompletionResult.CompletionResult(DiGi.Harness.Classes.Message,DiGi.Harness.Enums.StopReason,DiGi.Harness.Classes.Usage,DiGi.Harness.Enums.ErrorCategory,string).errorMessage'></a>
+<a name='DiGi.Harness.Classes.CompletionResult.CompletionResult(DiGi.Harness.Classes.Message,DiGi.Harness.Enums.StopReason,DiGi.Harness.Classes.Usage,DiGi.Harness.Enums.ErrorCategory,string,System.Nullable_int_).errorMessage'></a>
 
 `errorMessage` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 A short, key\-free description of the failure\.
+
+<a name='DiGi.Harness.Classes.CompletionResult.CompletionResult(DiGi.Harness.Classes.Message,DiGi.Harness.Enums.StopReason,DiGi.Harness.Classes.Usage,DiGi.Harness.Enums.ErrorCategory,string,System.Nullable_int_).retryAfterSeconds'></a>
+
+`retryAfterSeconds` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+How long the provider asks to wait before the next request, in seconds, when it says so\.
 ### Properties
 
 <a name='DiGi.Harness.Classes.CompletionResult.ErrorCategory'></a>
@@ -208,6 +214,19 @@ public DiGi.Harness.Classes.Message? Message { get; }
 
 #### Property Value
 [Message](DiGi.Harness.Classes.md#DiGi.Harness.Classes.Message 'DiGi\.Harness\.Classes\.Message')
+
+<a name='DiGi.Harness.Classes.CompletionResult.RetryAfterSeconds'></a>
+
+## CompletionResult\.RetryAfterSeconds Property
+
+Gets how long the provider asks to wait before the next request, in seconds, when it says so\.
+
+```csharp
+public System.Nullable<int> RetryAfterSeconds { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 <a name='DiGi.Harness.Classes.CompletionResult.StopReason'></a>
 
@@ -1012,34 +1031,40 @@ public ErrorEvent(DiGi.Harness.Classes.ErrorEvent? errorEvent);
 
 The instance to copy from\.
 
-<a name='DiGi.Harness.Classes.ErrorEvent.ErrorEvent(DiGi.Harness.Enums.ErrorCategory,string,double)'></a>
+<a name='DiGi.Harness.Classes.ErrorEvent.ErrorEvent(DiGi.Harness.Enums.ErrorCategory,string,double,System.Nullable_int_)'></a>
 
-## ErrorEvent\(ErrorCategory, string, double\) Constructor
+## ErrorEvent\(ErrorCategory, string, double, Nullable\<int\>\) Constructor
 
 Initializes a new instance of the [ErrorEvent](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ErrorEvent 'DiGi\.Harness\.Classes\.ErrorEvent') class\.
 
 ```csharp
-public ErrorEvent(DiGi.Harness.Enums.ErrorCategory errorCategory, string? message, double elapsedMilliseconds);
+public ErrorEvent(DiGi.Harness.Enums.ErrorCategory errorCategory, string? message, double elapsedMilliseconds, System.Nullable<int> retryAfterSeconds=null);
 ```
 #### Parameters
 
-<a name='DiGi.Harness.Classes.ErrorEvent.ErrorEvent(DiGi.Harness.Enums.ErrorCategory,string,double).errorCategory'></a>
+<a name='DiGi.Harness.Classes.ErrorEvent.ErrorEvent(DiGi.Harness.Enums.ErrorCategory,string,double,System.Nullable_int_).errorCategory'></a>
 
 `errorCategory` [ErrorCategory](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory 'DiGi\.Harness\.Enums\.ErrorCategory')
 
 Why the turn failed\.
 
-<a name='DiGi.Harness.Classes.ErrorEvent.ErrorEvent(DiGi.Harness.Enums.ErrorCategory,string,double).message'></a>
+<a name='DiGi.Harness.Classes.ErrorEvent.ErrorEvent(DiGi.Harness.Enums.ErrorCategory,string,double,System.Nullable_int_).message'></a>
 
 `message` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 A short, key\-free description\.
 
-<a name='DiGi.Harness.Classes.ErrorEvent.ErrorEvent(DiGi.Harness.Enums.ErrorCategory,string,double).elapsedMilliseconds'></a>
+<a name='DiGi.Harness.Classes.ErrorEvent.ErrorEvent(DiGi.Harness.Enums.ErrorCategory,string,double,System.Nullable_int_).elapsedMilliseconds'></a>
 
 `elapsedMilliseconds` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
 
 The time elapsed since the turn started, in milliseconds\.
+
+<a name='DiGi.Harness.Classes.ErrorEvent.ErrorEvent(DiGi.Harness.Enums.ErrorCategory,string,double,System.Nullable_int_).retryAfterSeconds'></a>
+
+`retryAfterSeconds` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+How long the provider asks to wait before the next request, in seconds, when it says so\.
 
 <a name='DiGi.Harness.Classes.ErrorEvent.ErrorEvent(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -1084,6 +1109,19 @@ public string? Message { get; }
 
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Harness.Classes.ErrorEvent.RetryAfterSeconds'></a>
+
+## ErrorEvent\.RetryAfterSeconds Property
+
+Gets how long the provider asks to wait before the next request, in seconds, when it says so\.
+
+```csharp
+public System.Nullable<int> RetryAfterSeconds { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 <a name='DiGi.Harness.Classes.HarnessConfiguration'></a>
 
@@ -1677,6 +1715,155 @@ public System.Collections.Generic.IReadOnlyList<DiGi.Harness.Classes.ModelKeySec
 
 #### Property Value
 [System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[ModelKeySecret](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelKeySecret 'DiGi\.Harness\.Classes\.ModelKeySecret')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+<a name='DiGi.Harness.Classes.ModelNamesResult'></a>
+
+## ModelNamesResult Class
+
+The result of asking a service which models a key may use\.
+
+```csharp
+public class ModelNamesResult : DiGi.Harness.Interfaces.IHarnessObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.IResult
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → ModelNamesResult
+
+Implements [IHarnessObject](DiGi.Harness.Interfaces.md#DiGi.Harness.Interfaces.IHarnessObject 'DiGi\.Harness\.Interfaces\.IHarnessObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.IResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iresult 'DiGi\.Core\.Interfaces\.IResult')
+### Constructors
+
+<a name='DiGi.Harness.Classes.ModelNamesResult.ModelNamesResult(System.Collections.Generic.IReadOnlyList_string_,DiGi.Harness.Enums.ErrorCategory)'></a>
+
+## ModelNamesResult\(IReadOnlyList\<string\>, ErrorCategory\) Constructor
+
+Initializes a new instance of the [ModelNamesResult](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelNamesResult 'DiGi\.Harness\.Classes\.ModelNamesResult') class\.
+
+```csharp
+public ModelNamesResult(System.Collections.Generic.IReadOnlyList<string>? modelNames, DiGi.Harness.Enums.ErrorCategory errorCategory);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Classes.ModelNamesResult.ModelNamesResult(System.Collections.Generic.IReadOnlyList_string_,DiGi.Harness.Enums.ErrorCategory).modelNames'></a>
+
+`modelNames` [System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+The model identifiers, or null on a failure\.
+
+<a name='DiGi.Harness.Classes.ModelNamesResult.ModelNamesResult(System.Collections.Generic.IReadOnlyList_string_,DiGi.Harness.Enums.ErrorCategory).errorCategory'></a>
+
+`errorCategory` [ErrorCategory](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory 'DiGi\.Harness\.Enums\.ErrorCategory')
+
+The kind of the failure; [Undefined](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.Undefined 'DiGi\.Harness\.Enums\.ErrorCategory\.Undefined') when the list was read\.
+### Properties
+
+<a name='DiGi.Harness.Classes.ModelNamesResult.ErrorCategory'></a>
+
+## ModelNamesResult\.ErrorCategory Property
+
+Gets the kind of the failure\.
+
+```csharp
+public DiGi.Harness.Enums.ErrorCategory ErrorCategory { get; }
+```
+
+#### Property Value
+[ErrorCategory](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory 'DiGi\.Harness\.Enums\.ErrorCategory')
+
+<a name='DiGi.Harness.Classes.ModelNamesResult.ModelNames'></a>
+
+## ModelNamesResult\.ModelNames Property
+
+Gets the model identifiers, or null on a failure\.
+
+```csharp
+public System.Collections.Generic.IReadOnlyList<string>? ModelNames { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+<a name='DiGi.Harness.Classes.ModelTestResult'></a>
+
+## ModelTestResult Class
+
+The result of testing a user's model\.
+
+```csharp
+public class ModelTestResult : DiGi.Harness.Interfaces.IHarnessObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.IResult
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → ModelTestResult
+
+Implements [IHarnessObject](DiGi.Harness.Interfaces.md#DiGi.Harness.Interfaces.IHarnessObject 'DiGi\.Harness\.Interfaces\.IHarnessObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.IResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iresult 'DiGi\.Core\.Interfaces\.IResult')
+### Constructors
+
+<a name='DiGi.Harness.Classes.ModelTestResult.ModelTestResult(DiGi.Harness.Enums.ModelTestOutcome,DiGi.Harness.Enums.ErrorCategory,string)'></a>
+
+## ModelTestResult\(ModelTestOutcome, ErrorCategory, string\) Constructor
+
+Initializes a new instance of the [ModelTestResult](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelTestResult 'DiGi\.Harness\.Classes\.ModelTestResult') class\.
+
+```csharp
+public ModelTestResult(DiGi.Harness.Enums.ModelTestOutcome modelTestOutcome, DiGi.Harness.Enums.ErrorCategory errorCategory, string? errorMessage);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Classes.ModelTestResult.ModelTestResult(DiGi.Harness.Enums.ModelTestOutcome,DiGi.Harness.Enums.ErrorCategory,string).modelTestOutcome'></a>
+
+`modelTestOutcome` [ModelTestOutcome](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ModelTestOutcome 'DiGi\.Harness\.Enums\.ModelTestOutcome')
+
+What the test found\.
+
+<a name='DiGi.Harness.Classes.ModelTestResult.ModelTestResult(DiGi.Harness.Enums.ModelTestOutcome,DiGi.Harness.Enums.ErrorCategory,string).errorCategory'></a>
+
+`errorCategory` [ErrorCategory](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory 'DiGi\.Harness\.Enums\.ErrorCategory')
+
+The kind of the failure; [Undefined](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.Undefined 'DiGi\.Harness\.Enums\.ErrorCategory\.Undefined') when the service answered\.
+
+<a name='DiGi.Harness.Classes.ModelTestResult.ModelTestResult(DiGi.Harness.Enums.ModelTestOutcome,DiGi.Harness.Enums.ErrorCategory,string).errorMessage'></a>
+
+`errorMessage` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The failure, with the key removed, or null\.
+### Properties
+
+<a name='DiGi.Harness.Classes.ModelTestResult.ErrorCategory'></a>
+
+## ModelTestResult\.ErrorCategory Property
+
+Gets the kind of the failure\.
+
+```csharp
+public DiGi.Harness.Enums.ErrorCategory ErrorCategory { get; }
+```
+
+#### Property Value
+[ErrorCategory](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory 'DiGi\.Harness\.Enums\.ErrorCategory')
+
+<a name='DiGi.Harness.Classes.ModelTestResult.ErrorMessage'></a>
+
+## ModelTestResult\.ErrorMessage Property
+
+Gets the failure, with the key removed, or null\.
+
+```csharp
+public string? ErrorMessage { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Harness.Classes.ModelTestResult.ModelTestOutcome'></a>
+
+## ModelTestResult\.ModelTestOutcome Property
+
+Gets what the test found\.
+
+```csharp
+public DiGi.Harness.Enums.ModelTestOutcome ModelTestOutcome { get; }
+```
+
+#### Property Value
+[ModelTestOutcome](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ModelTestOutcome 'DiGi\.Harness\.Enums\.ModelTestOutcome')
 
 <a name='DiGi.Harness.Classes.ProviderConfiguration'></a>
 
@@ -3966,46 +4153,58 @@ public UserProvider(DiGi.Harness.Classes.UserProvider? userProvider);
 
 The instance to copy from\.
 
-<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string)'></a>
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool)'></a>
 
-## UserProvider\(string, string, Protocol, string, string\) Constructor
+## UserProvider\(string, string, Protocol, string, string, int, bool\) Constructor
 
 Initializes a new instance of the [UserProvider](DiGi.Harness.Classes.md#DiGi.Harness.Classes.UserProvider 'DiGi\.Harness\.Classes\.UserProvider') class\.
 
 ```csharp
-public UserProvider(string? name, string? displayName, DiGi.Harness.Enums.Protocol protocol, string? baseUri, string? keyUri);
+public UserProvider(string? name, string? displayName, DiGi.Harness.Enums.Protocol protocol, string? baseUri, string? keyUri, int maxTokens, bool replayReasoning);
 ```
 #### Parameters
 
-<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string).name'></a>
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool).name'></a>
 
 `name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The unique name a connection is stored with; renaming it makes the existing connections unusable\.
 
-<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string).displayName'></a>
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool).displayName'></a>
 
 `displayName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The name shown to users\.
 
-<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string).protocol'></a>
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool).protocol'></a>
 
 `protocol` [Protocol](DiGi.Harness.Enums.md#DiGi.Harness.Enums.Protocol 'DiGi\.Harness\.Enums\.Protocol')
 
 The wire protocol\.
 
-<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string).baseUri'></a>
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool).baseUri'></a>
 
 `baseUri` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The base URI, in the form described at [BaseUri](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ProviderConfiguration.BaseUri 'DiGi\.Harness\.Classes\.ProviderConfiguration\.BaseUri')\.
 
-<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string).keyUri'></a>
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool).keyUri'></a>
 
 `keyUri` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The page of the service where a user creates a key\.
+
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool).maxTokens'></a>
+
+`maxTokens` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The maximum number of output tokens of one request; 0 uses the default\. For a service whose models refuse the default\.
+
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool).replayReasoning'></a>
+
+`replayReasoning` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether the reasoning of earlier turns is sent back, as some OpenAI\-compatible services require \(see [ReplayReasoning](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ProviderConfiguration.ReplayReasoning 'DiGi\.Harness\.Classes\.ProviderConfiguration\.ReplayReasoning')\)\.
 
 <a name='DiGi.Harness.Classes.UserProvider.UserProvider(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -4064,6 +4263,19 @@ public string? KeyUri { get; }
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Harness.Classes.UserProvider.MaxTokens'></a>
+
+## UserProvider\.MaxTokens Property
+
+Gets the maximum number of output tokens of one request; 0 uses the default\.
+
+```csharp
+public int MaxTokens { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.Harness.Classes.UserProvider.Name'></a>
 
 ## UserProvider\.Name Property
@@ -4089,3 +4301,16 @@ public DiGi.Harness.Enums.Protocol Protocol { get; }
 
 #### Property Value
 [Protocol](DiGi.Harness.Enums.md#DiGi.Harness.Enums.Protocol 'DiGi\.Harness\.Enums\.Protocol')
+
+<a name='DiGi.Harness.Classes.UserProvider.ReplayReasoning'></a>
+
+## UserProvider\.ReplayReasoning Property
+
+Gets a value indicating whether the reasoning of earlier turns is sent back\.
+
+```csharp
+public bool ReplayReasoning { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')

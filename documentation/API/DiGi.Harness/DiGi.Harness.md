@@ -361,6 +361,47 @@ The HTTP methods to list, any case; null lists GET and POST\.
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The index text, or null when the document has no paths\.
 
+<a name='DiGi.Harness.Create.ProviderConfiguration(thisDiGi.Harness.Classes.UserProvider,string,string,string)'></a>
+
+## Create\.ProviderConfiguration\(this UserProvider, string, string, string\) Method
+
+Creates the provider of one turn from a user's own connection: the service gives the protocol, the address and the request settings; the user gives the model and the key\.
+
+The result holds the key: keep it for the turn only, and never log or serialize it.
+
+```csharp
+public static DiGi.Harness.Classes.ProviderConfiguration? ProviderConfiguration(this DiGi.Harness.Classes.UserProvider? userProvider, string? name, string? model, string? key);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Create.ProviderConfiguration(thisDiGi.Harness.Classes.UserProvider,string,string,string).userProvider'></a>
+
+`userProvider` [UserProvider](DiGi.Harness.Classes.md#DiGi.Harness.Classes.UserProvider 'DiGi\.Harness\.Classes\.UserProvider')
+
+The service of the connection, from [UserProviders](DiGi.Harness.Classes.md#DiGi.Harness.Classes.HarnessConfiguration.UserProviders 'DiGi\.Harness\.Classes\.HarnessConfiguration\.UserProviders')\.
+
+<a name='DiGi.Harness.Create.ProviderConfiguration(thisDiGi.Harness.Classes.UserProvider,string,string,string).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name the conversation is bound to, which also appears in logs; it must not hold anything secret\.
+
+<a name='DiGi.Harness.Create.ProviderConfiguration(thisDiGi.Harness.Classes.UserProvider,string,string,string).model'></a>
+
+`model` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The model identifier at the service\.
+
+<a name='DiGi.Harness.Create.ProviderConfiguration(thisDiGi.Harness.Classes.UserProvider,string,string,string).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The user's key\.
+
+#### Returns
+[ProviderConfiguration](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ProviderConfiguration 'DiGi\.Harness\.Classes\.ProviderConfiguration')  
+The provider, or null when the service is unknown or has no protocol, the address is not `https`, the name, model or key is blank, or the key holds a control character\.
+
 <a name='DiGi.Harness.Modify'></a>
 
 ## Modify Class
@@ -505,60 +546,66 @@ The token that stops reading\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The number of events delivered\.
 
-<a name='DiGi.Harness.Modify.RunTurnAsync(thisDiGi.Harness.Classes.Conversation,System.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Collections.Generic.IEnumerable_DiGi.Harness.Interfaces.ITool_,DiGi.Harness.Classes.RunOptions,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Threading.CancellationToken)'></a>
+<a name='DiGi.Harness.Modify.RunTurnAsync(thisDiGi.Harness.Classes.Conversation,System.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Collections.Generic.IEnumerable_DiGi.Harness.Interfaces.ITool_,DiGi.Harness.Classes.RunOptions,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Func_DiGi.Harness.Classes.Usage,System.Threading.CancellationToken,System.Threading.Tasks.Task_string__,System.Threading.CancellationToken)'></a>
 
-## Modify\.RunTurnAsync\(this Conversation, HttpClient, ProviderConfiguration, IEnumerable\<ITool\>, RunOptions, Func\<HarnessEvent,CancellationToken,Task\>, CancellationToken\) Method
+## Modify\.RunTurnAsync\(this Conversation, HttpClient, ProviderConfiguration, IEnumerable\<ITool\>, RunOptions, Func\<HarnessEvent,CancellationToken,Task\>, Func\<Usage,CancellationToken,Task\<string\>\>, CancellationToken\) Method
 
 Runs one turn of the agent loop on a conversation whose last message is the user's: requests the model, runs the tools it calls, returns their results, and repeats until the model answers without calling a tool\.
 
-Events are handed to [func](DiGi.Harness.md#DiGi.Harness.Modify.RunTurnAsync(thisDiGi.Harness.Classes.Conversation,System.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Collections.Generic.IEnumerable_DiGi.Harness.Interfaces.ITool_,DiGi.Harness.Classes.RunOptions,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Threading.CancellationToken).func 'DiGi\.Harness\.Modify\.RunTurnAsync\(this DiGi\.Harness\.Classes\.Conversation, System\.Net\.Http\.HttpClient, DiGi\.Harness\.Classes\.ProviderConfiguration, System\.Collections\.Generic\.IEnumerable\<DiGi\.Harness\.Interfaces\.ITool\>, DiGi\.Harness\.Classes\.RunOptions, System\.Func\<DiGi\.Harness\.Classes\.HarnessEvent,System\.Threading\.CancellationToken,System\.Threading\.Tasks\.Task\>, System\.Threading\.CancellationToken\)\.func') one at a time, never concurrently. Every step emits [StepStartedEvent](DiGi.Harness.Classes.md#DiGi.Harness.Classes.StepStartedEvent 'DiGi\.Harness\.Classes\.StepStartedEvent') and [UsageEvent](DiGi.Harness.Classes.md#DiGi.Harness.Classes.UsageEvent 'DiGi\.Harness\.Classes\.UsageEvent'); every tool call emits [ToolCallStartedEvent](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ToolCallStartedEvent 'DiGi\.Harness\.Classes\.ToolCallStartedEvent') and [ToolCallCompletedEvent](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ToolCallCompletedEvent 'DiGi\.Harness\.Classes\.ToolCallCompletedEvent'); the turn always ends with [TurnCompletedEvent](DiGi.Harness.Classes.md#DiGi.Harness.Classes.TurnCompletedEvent 'DiGi\.Harness\.Classes\.TurnCompletedEvent'), preceded by [ErrorEvent](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ErrorEvent 'DiGi\.Harness\.Classes\.ErrorEvent') when it failed.
+Events are handed to [func](DiGi.Harness.md#DiGi.Harness.Modify.RunTurnAsync(thisDiGi.Harness.Classes.Conversation,System.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Collections.Generic.IEnumerable_DiGi.Harness.Interfaces.ITool_,DiGi.Harness.Classes.RunOptions,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Func_DiGi.Harness.Classes.Usage,System.Threading.CancellationToken,System.Threading.Tasks.Task_string__,System.Threading.CancellationToken).func 'DiGi\.Harness\.Modify\.RunTurnAsync\(this DiGi\.Harness\.Classes\.Conversation, System\.Net\.Http\.HttpClient, DiGi\.Harness\.Classes\.ProviderConfiguration, System\.Collections\.Generic\.IEnumerable\<DiGi\.Harness\.Interfaces\.ITool\>, DiGi\.Harness\.Classes\.RunOptions, System\.Func\<DiGi\.Harness\.Classes\.HarnessEvent,System\.Threading\.CancellationToken,System\.Threading\.Tasks\.Task\>, System\.Func\<DiGi\.Harness\.Classes\.Usage,System\.Threading\.CancellationToken,System\.Threading\.Tasks\.Task\<string\>\>, System\.Threading\.CancellationToken\)\.func') one at a time, never concurrently. Every step emits [StepStartedEvent](DiGi.Harness.Classes.md#DiGi.Harness.Classes.StepStartedEvent 'DiGi\.Harness\.Classes\.StepStartedEvent') and [UsageEvent](DiGi.Harness.Classes.md#DiGi.Harness.Classes.UsageEvent 'DiGi\.Harness\.Classes\.UsageEvent'); every tool call emits [ToolCallStartedEvent](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ToolCallStartedEvent 'DiGi\.Harness\.Classes\.ToolCallStartedEvent') and [ToolCallCompletedEvent](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ToolCallCompletedEvent 'DiGi\.Harness\.Classes\.ToolCallCompletedEvent'); the turn always ends with [TurnCompletedEvent](DiGi.Harness.Classes.md#DiGi.Harness.Classes.TurnCompletedEvent 'DiGi\.Harness\.Classes\.TurnCompletedEvent'), preceded by [ErrorEvent](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ErrorEvent 'DiGi\.Harness\.Classes\.ErrorEvent') when it failed.
 
 <b>Iteration limit.</b> After [MaxToolIterations](DiGi.Harness.Classes.md#DiGi.Harness.Classes.RunOptions.MaxToolIterations 'DiGi\.Harness\.Classes\.RunOptions\.MaxToolIterations') steps in which the model called tools, it gets one more step (so [Steps](DiGi.Harness.Classes.md#DiGi.Harness.Classes.TurnResult.Steps 'DiGi\.Harness\.Classes\.TurnResult\.Steps') is the limit plus one) with the tools still offered but tool use turned off ([None](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ToolChoice.None 'DiGi\.Harness\.Enums\.ToolChoice\.None')) and [FinalStepPrompt](DiGi.Harness.Constants.md#DiGi.Harness.Constants.Default.FinalStepPrompt 'DiGi\.Harness\.Constants\.Default\.FinalStepPrompt') appended to the system prompt; that request's prompt differs from the cached one. A text answer ends the turn without an error. When that step fails at the provider, or the model calls a tool anyway, the turn ends with [MaxToolIterations](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.MaxToolIterations 'DiGi\.Harness\.Enums\.ErrorCategory\.MaxToolIterations'); a refusal or a cut-off answer keeps its own category.
 
 The conversation never ends with an unanswered tool call: tool calls the loop does not run (output cut off, a refusal, a tool call in the final step, a cancellation) get error results. Tool calls of one step run in parallel and their results go back in one message; calls beyond [MaxToolCallsPerStep](DiGi.Harness.Constants.md#DiGi.Harness.Constants.Default.MaxToolCallsPerStep 'DiGi\.Harness\.Constants\.Default\.MaxToolCallsPerStep') in one step are not run, emit no events and get an error result. A tool input that is not a JSON object, or lacks a property the schema requires, is answered with an error result without running the tool. Results longer than [MaxToolResultCharacters](DiGi.Harness.Classes.md#DiGi.Harness.Classes.RunOptions.MaxToolResultCharacters 'DiGi\.Harness\.Classes\.RunOptions\.MaxToolResultCharacters') are truncated with a note. Only a requested cancellation is rethrown.
 
 ```csharp
-public static System.Threading.Tasks.Task<DiGi.Harness.Classes.TurnResult> RunTurnAsync(this DiGi.Harness.Classes.Conversation? conversation, System.Net.Http.HttpClient? httpClient, DiGi.Harness.Classes.ProviderConfiguration? providerConfiguration, System.Collections.Generic.IEnumerable<DiGi.Harness.Interfaces.ITool>? tools, DiGi.Harness.Classes.RunOptions? runOptions, System.Func<DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task>? func, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public static System.Threading.Tasks.Task<DiGi.Harness.Classes.TurnResult> RunTurnAsync(this DiGi.Harness.Classes.Conversation? conversation, System.Net.Http.HttpClient? httpClient, DiGi.Harness.Classes.ProviderConfiguration? providerConfiguration, System.Collections.Generic.IEnumerable<DiGi.Harness.Interfaces.ITool>? tools, DiGi.Harness.Classes.RunOptions? runOptions, System.Func<DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task>? func, System.Func<DiGi.Harness.Classes.Usage,System.Threading.CancellationToken,System.Threading.Tasks.Task<string?>>? func_Usage=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.Harness.Modify.RunTurnAsync(thisDiGi.Harness.Classes.Conversation,System.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Collections.Generic.IEnumerable_DiGi.Harness.Interfaces.ITool_,DiGi.Harness.Classes.RunOptions,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Threading.CancellationToken).conversation'></a>
+<a name='DiGi.Harness.Modify.RunTurnAsync(thisDiGi.Harness.Classes.Conversation,System.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Collections.Generic.IEnumerable_DiGi.Harness.Interfaces.ITool_,DiGi.Harness.Classes.RunOptions,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Func_DiGi.Harness.Classes.Usage,System.Threading.CancellationToken,System.Threading.Tasks.Task_string__,System.Threading.CancellationToken).conversation'></a>
 
 `conversation` [Conversation](DiGi.Harness.Classes.md#DiGi.Harness.Classes.Conversation 'DiGi\.Harness\.Classes\.Conversation')
 
 The conversation; the turn's messages are appended to it\.
 
-<a name='DiGi.Harness.Modify.RunTurnAsync(thisDiGi.Harness.Classes.Conversation,System.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Collections.Generic.IEnumerable_DiGi.Harness.Interfaces.ITool_,DiGi.Harness.Classes.RunOptions,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Threading.CancellationToken).httpClient'></a>
+<a name='DiGi.Harness.Modify.RunTurnAsync(thisDiGi.Harness.Classes.Conversation,System.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Collections.Generic.IEnumerable_DiGi.Harness.Interfaces.ITool_,DiGi.Harness.Classes.RunOptions,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Func_DiGi.Harness.Classes.Usage,System.Threading.CancellationToken,System.Threading.Tasks.Task_string__,System.Threading.CancellationToken).httpClient'></a>
 
 `httpClient` [System\.Net\.Http\.HttpClient](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient 'System\.Net\.Http\.HttpClient')
 
 The HTTP client used for the model requests\.
 
-<a name='DiGi.Harness.Modify.RunTurnAsync(thisDiGi.Harness.Classes.Conversation,System.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Collections.Generic.IEnumerable_DiGi.Harness.Interfaces.ITool_,DiGi.Harness.Classes.RunOptions,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Threading.CancellationToken).providerConfiguration'></a>
+<a name='DiGi.Harness.Modify.RunTurnAsync(thisDiGi.Harness.Classes.Conversation,System.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Collections.Generic.IEnumerable_DiGi.Harness.Interfaces.ITool_,DiGi.Harness.Classes.RunOptions,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Func_DiGi.Harness.Classes.Usage,System.Threading.CancellationToken,System.Threading.Tasks.Task_string__,System.Threading.CancellationToken).providerConfiguration'></a>
 
 `providerConfiguration` [ProviderConfiguration](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ProviderConfiguration 'DiGi\.Harness\.Classes\.ProviderConfiguration')
 
 The provider; it must be the one the conversation is locked to\.
 
-<a name='DiGi.Harness.Modify.RunTurnAsync(thisDiGi.Harness.Classes.Conversation,System.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Collections.Generic.IEnumerable_DiGi.Harness.Interfaces.ITool_,DiGi.Harness.Classes.RunOptions,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Threading.CancellationToken).tools'></a>
+<a name='DiGi.Harness.Modify.RunTurnAsync(thisDiGi.Harness.Classes.Conversation,System.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Collections.Generic.IEnumerable_DiGi.Harness.Interfaces.ITool_,DiGi.Harness.Classes.RunOptions,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Func_DiGi.Harness.Classes.Usage,System.Threading.CancellationToken,System.Threading.Tasks.Task_string__,System.Threading.CancellationToken).tools'></a>
 
 `tools` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[ITool](DiGi.Harness.Interfaces.md#DiGi.Harness.Interfaces.ITool 'DiGi\.Harness\.Interfaces\.ITool')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The tools offered to the model, or null for none\.
 
-<a name='DiGi.Harness.Modify.RunTurnAsync(thisDiGi.Harness.Classes.Conversation,System.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Collections.Generic.IEnumerable_DiGi.Harness.Interfaces.ITool_,DiGi.Harness.Classes.RunOptions,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Threading.CancellationToken).runOptions'></a>
+<a name='DiGi.Harness.Modify.RunTurnAsync(thisDiGi.Harness.Classes.Conversation,System.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Collections.Generic.IEnumerable_DiGi.Harness.Interfaces.ITool_,DiGi.Harness.Classes.RunOptions,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Func_DiGi.Harness.Classes.Usage,System.Threading.CancellationToken,System.Threading.Tasks.Task_string__,System.Threading.CancellationToken).runOptions'></a>
 
 `runOptions` [RunOptions](DiGi.Harness.Classes.md#DiGi.Harness.Classes.RunOptions 'DiGi\.Harness\.Classes\.RunOptions')
 
 The system prompt and limits, or null for the defaults\.
 
-<a name='DiGi.Harness.Modify.RunTurnAsync(thisDiGi.Harness.Classes.Conversation,System.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Collections.Generic.IEnumerable_DiGi.Harness.Interfaces.ITool_,DiGi.Harness.Classes.RunOptions,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Threading.CancellationToken).func'></a>
+<a name='DiGi.Harness.Modify.RunTurnAsync(thisDiGi.Harness.Classes.Conversation,System.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Collections.Generic.IEnumerable_DiGi.Harness.Interfaces.ITool_,DiGi.Harness.Classes.RunOptions,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Func_DiGi.Harness.Classes.Usage,System.Threading.CancellationToken,System.Threading.Tasks.Task_string__,System.Threading.CancellationToken).func'></a>
 
 `func` [System\.Func&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-3 'System\.Func\`3')[HarnessEvent](DiGi.Harness.Classes.md#DiGi.Harness.Classes.HarnessEvent 'DiGi\.Harness\.Classes\.HarnessEvent')[,](https://learn.microsoft.com/en-us/dotnet/api/system.func-3 'System\.Func\`3')[System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')[,](https://learn.microsoft.com/en-us/dotnet/api/system.func-3 'System\.Func\`3')[System\.Threading\.Tasks\.Task](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task 'System\.Threading\.Tasks\.Task')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-3 'System\.Func\`3')
 
 The handler receiving the turn's events, or null\.
 
-<a name='DiGi.Harness.Modify.RunTurnAsync(thisDiGi.Harness.Classes.Conversation,System.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Collections.Generic.IEnumerable_DiGi.Harness.Interfaces.ITool_,DiGi.Harness.Classes.RunOptions,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.Harness.Modify.RunTurnAsync(thisDiGi.Harness.Classes.Conversation,System.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Collections.Generic.IEnumerable_DiGi.Harness.Interfaces.ITool_,DiGi.Harness.Classes.RunOptions,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Func_DiGi.Harness.Classes.Usage,System.Threading.CancellationToken,System.Threading.Tasks.Task_string__,System.Threading.CancellationToken).func_Usage'></a>
+
+`func_Usage` [System\.Func&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-3 'System\.Func\`3')[Usage](DiGi.Harness.Classes.md#DiGi.Harness.Classes.Usage 'DiGi\.Harness\.Classes\.Usage')[,](https://learn.microsoft.com/en-us/dotnet/api/system.func-3 'System\.Func\`3')[System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')[,](https://learn.microsoft.com/en-us/dotnet/api/system.func-3 'System\.Func\`3')[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-3 'System\.Func\`3')
+
+Called with the tokens of every model request, or null\. It answers null to go on, or the message the turn is to be stopped with, as when a daily budget is used up: tool calls still waiting then get error results and the turn ends with [DailyLimit](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.DailyLimit 'DiGi\.Harness\.Enums\.ErrorCategory\.DailyLimit')\. A text answer that needs no further request is kept and ends the turn without an error\.
+
+<a name='DiGi.Harness.Modify.RunTurnAsync(thisDiGi.Harness.Classes.Conversation,System.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Collections.Generic.IEnumerable_DiGi.Harness.Interfaces.ITool_,DiGi.Harness.Classes.RunOptions,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Func_DiGi.Harness.Classes.Usage,System.Threading.CancellationToken,System.Threading.Tasks.Task_string__,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -567,6 +614,53 @@ The token that cancels the turn\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[TurnResult](DiGi.Harness.Classes.md#DiGi.Harness.Classes.TurnResult 'DiGi\.Harness\.Classes\.TurnResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The outcome of the turn\.
+
+<a name='DiGi.Harness.Modify.TestModelAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ToolDefinition_,System.Threading.CancellationToken)'></a>
+
+## Modify\.TestModelAsync\(this HttpClient, ProviderConfiguration, string, IEnumerable\<ToolDefinition\>, CancellationToken\) Method
+
+Tests a model with one call that carries the assistant's real instructions and tool descriptions and one harmless tool to call, so it also finds a model whose context is too small\. No tool is run\.
+
+A service that refuses the call because of the tools gets one more call without them, to tell a chat-only model from one that does not answer.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Harness.Classes.ModelTestResult> TestModelAsync(this System.Net.Http.HttpClient? httpClient, DiGi.Harness.Classes.ProviderConfiguration? providerConfiguration, string? systemPrompt, System.Collections.Generic.IEnumerable<DiGi.Harness.Classes.ToolDefinition>? toolDefinitions, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Harness.Modify.TestModelAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ToolDefinition_,System.Threading.CancellationToken).httpClient'></a>
+
+`httpClient` [System\.Net\.Http\.HttpClient](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient 'System\.Net\.Http\.HttpClient')
+
+The client; it must not follow redirects\.
+
+<a name='DiGi.Harness.Modify.TestModelAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ToolDefinition_,System.Threading.CancellationToken).providerConfiguration'></a>
+
+`providerConfiguration` [ProviderConfiguration](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ProviderConfiguration 'DiGi\.Harness\.Classes\.ProviderConfiguration')
+
+The provider of the model\.
+
+<a name='DiGi.Harness.Modify.TestModelAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ToolDefinition_,System.Threading.CancellationToken).systemPrompt'></a>
+
+`systemPrompt` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The assistant's instructions\.
+
+<a name='DiGi.Harness.Modify.TestModelAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ToolDefinition_,System.Threading.CancellationToken).toolDefinitions'></a>
+
+`toolDefinitions` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[ToolDefinition](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ToolDefinition 'DiGi\.Harness\.Classes\.ToolDefinition')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The descriptions of the assistant's tools\.
+
+<a name='DiGi.Harness.Modify.TestModelAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,string,System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ToolDefinition_,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the test; the caller limits its time with it\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[ModelTestResult](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelTestResult 'DiGi\.Harness\.Classes\.ModelTestResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What the test found\.
 
 <a name='DiGi.Harness.Modify.Update_Anthropic(thisDiGi.Harness.Classes.CompletionState,System.Text.Json.Nodes.JsonObject,double)'></a>
 
@@ -879,6 +973,47 @@ The name of the service the key belongs to, exactly as it is stored\.
 #### Returns
 [System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')  
 The bytes, or null when a part is missing, blank or holds a control character, or the identifier is empty\.
+
+<a name='DiGi.Harness.Query.ModelNamesAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.UserProvider,string,System.Threading.CancellationToken)'></a>
+
+## Query\.ModelNamesAsync\(this HttpClient, UserProvider, string, CancellationToken\) Method
+
+Asks a service which models a user's key may use \(`GET /v1/models` for Anthropic, `GET {base}/models` for an OpenAI\-compatible service\)\.
+
+A name with a control character or longer than [MaxModelNameCharacters](DiGi.Harness.Constants.md#DiGi.Harness.Constants.Default.MaxModelNameCharacters 'DiGi\.Harness\.Constants\.Default\.MaxModelNameCharacters') is left out: names come from the service and are shown to a person. The key is used for this call only and is never logged.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Harness.Classes.ModelNamesResult> ModelNamesAsync(this System.Net.Http.HttpClient? httpClient, DiGi.Harness.Classes.UserProvider? userProvider, string? key, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Harness.Query.ModelNamesAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.UserProvider,string,System.Threading.CancellationToken).httpClient'></a>
+
+`httpClient` [System\.Net\.Http\.HttpClient](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient 'System\.Net\.Http\.HttpClient')
+
+The client; it must not follow redirects\.
+
+<a name='DiGi.Harness.Query.ModelNamesAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.UserProvider,string,System.Threading.CancellationToken).userProvider'></a>
+
+`userProvider` [UserProvider](DiGi.Harness.Classes.md#DiGi.Harness.Classes.UserProvider 'DiGi\.Harness\.Classes\.UserProvider')
+
+The service, whose base address must be `https`\.
+
+<a name='DiGi.Harness.Query.ModelNamesAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.UserProvider,string,System.Threading.CancellationToken).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The user's key\.
+
+<a name='DiGi.Harness.Query.ModelNamesAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.UserProvider,string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[ModelNamesResult](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelNamesResult 'DiGi\.Harness\.Classes\.ModelNamesResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The names in the order of the service, or the kind of the failure\.
 
 <a name='DiGi.Harness.Query.Operation(thisSystem.Text.Json.Nodes.JsonObject,string,string)'></a>
 

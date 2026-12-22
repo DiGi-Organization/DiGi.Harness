@@ -22,6 +22,10 @@ namespace DiGi.Harness
                 case 429:
                     return Enums.ErrorCategory.LimitReached;
 
+                // A 404 about a model that is missing; a model that is only not loaded, or a wrong address, stays a fault.
+                case 404 when Contains("model") && Contains("not found", "not_found", "does not exist"):
+                    return Enums.ErrorCategory.ModelNotFound;
+
                 case >= 500:
                     return Enums.ErrorCategory.UpstreamFault;
             }
@@ -34,6 +38,11 @@ namespace DiGi.Harness
             if (Contains("authentication_error", "permission_error", "invalid_api_key", "API_KEY_INVALID", "API key not valid", "invalid API key", "incorrect API key"))
             {
                 return Enums.ErrorCategory.KeyRefused;
+            }
+
+            if (Contains("model_not_found", "model not found", "model not exist", "invalid_model", "not a valid model"))
+            {
+                return Enums.ErrorCategory.ModelNotFound;
             }
 
             return Enums.ErrorCategory.UpstreamFault;

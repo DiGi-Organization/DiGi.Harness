@@ -115,6 +115,18 @@ A limit of the account at the provider is reached: requests per minute, a spendi
 
 The answer was larger than the harness accepts and was dropped\.
 
+<a name='DiGi.Harness.Enums.ErrorCategory.DailyLimit'></a>
+
+`DailyLimit` 10
+
+The account's own daily limit at the host is used up, as opposed to a limit at the provider \([LimitReached](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.LimitReached 'DiGi\.Harness\.Enums\.ErrorCategory\.LimitReached')\)\.
+
+<a name='DiGi.Harness.Enums.ErrorCategory.ModelNotFound'></a>
+
+`ModelNotFound` 11
+
+The provider no longer offers the model, or never did\.
+
 <a name='DiGi.Harness.Enums.ExportMode'></a>
 
 ## ExportMode Enum
@@ -143,6 +155,53 @@ The user and assistant text only\.
 `Full` 2
 
 The text, the complete thinking text, the tool calls and the tool results\.
+
+<a name='DiGi.Harness.Enums.ModelTestOutcome'></a>
+
+## ModelTestOutcome Enum
+
+What the test of a user's model found\. The numbers are those of `UserModelTestResult`, which the user service stores\.
+
+```csharp
+public enum ModelTestOutcome
+```
+### Fields
+
+<a name='DiGi.Harness.Enums.ModelTestOutcome.Undefined'></a>
+
+`Undefined` 0
+
+The test could not tell \(the service's limit, or a configuration that cannot be used\); nothing is stored\.
+
+<a name='DiGi.Harness.Enums.ModelTestOutcome.Works'></a>
+
+`Works` 1
+
+The model answered and called a tool\.
+
+<a name='DiGi.Harness.Enums.ModelTestOutcome.ChatOnly'></a>
+
+`ChatOnly` 2
+
+The model answers but cannot use tools\.
+
+<a name='DiGi.Harness.Enums.ModelTestOutcome.ContextTooSmall'></a>
+
+`ContextTooSmall` 3
+
+The instructions and tool descriptions do not fit into the model's context\.
+
+<a name='DiGi.Harness.Enums.ModelTestOutcome.KeyRefused'></a>
+
+`KeyRefused` 4
+
+The service refused the key\.
+
+<a name='DiGi.Harness.Enums.ModelTestOutcome.NoAnswer'></a>
+
+`NoAnswer` 5
+
+No usable answer\.
 
 <a name='DiGi.Harness.Enums.Protocol'></a>
 
