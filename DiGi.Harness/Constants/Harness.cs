@@ -11,6 +11,42 @@ namespace DiGi.Harness.Constants
         /// The JSON configuration file holding the providers and limits; the real one, with keys, belongs in <c>user files/</c>.
         /// </summary>
         public const string Harness = "Harness.json";
+
+        /// <summary>
+        /// The JSON file holding the numbered secrets that seal the API keys of users' AI models; it exists only on the web server and, for development, in <c>user files/</c>.
+        /// </summary>
+        public const string ModelKeys = "ModelKeys.json";
+    }
+
+    /// <summary>
+    /// Constants of sealing the API key of a user's AI model (AES-256-GCM). The sizes are the contract of DiGi.User.WebAPI, which stores the result.
+    /// </summary>
+    public static class ModelKey
+    {
+        /// <summary>
+        /// The text that starts the associated data, so a later change of its layout cannot open what this one sealed.
+        /// </summary>
+        public const string AssociatedDataPrefix = "digi-model-key/1";
+
+        /// <summary>
+        /// The environment variable naming the file of <see cref="FileName.ModelKeys"/>; when it is set, only that file is read.
+        /// </summary>
+        public const string EnvironmentVariableName = "DIGI_MODEL_KEYS_PATH";
+
+        /// <summary>
+        /// The size of the nonce, in bytes.
+        /// </summary>
+        public const int NonceByteCount = 12;
+
+        /// <summary>
+        /// The size of one secret, in bytes.
+        /// </summary>
+        public const int SecretByteCount = 32;
+
+        /// <summary>
+        /// The size of the authentication tag appended to the ciphertext, in bytes.
+        /// </summary>
+        public const int TagByteCount = 16;
     }
 
     /// <summary>

@@ -898,6 +898,90 @@ Implements [InvokeAsync\(ToolUseContent, CancellationToken\)](DiGi.Harness.Inter
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[ToolResultContent](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ToolResultContent 'DiGi\.Harness\.Classes\.ToolResultContent')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The endpoint description as JSON text, or an error result\.
 
+<a name='DiGi.Harness.Classes.EncryptedModelKey'></a>
+
+## EncryptedModelKey Class
+
+A user's API key after it has been sealed for storage\.
+
+The key is never stored or sent in the clear: [Encrypted](DiGi.Harness.Classes.md#DiGi.Harness.Classes.EncryptedModelKey.Encrypted 'DiGi\.Harness\.Classes\.EncryptedModelKey\.Encrypted') carries the AES-256-GCM ciphertext with its 16-byte tag appended, both as Base64, and [Nonce](DiGi.Harness.Classes.md#DiGi.Harness.Classes.EncryptedModelKey.Nonce 'DiGi\.Harness\.Classes\.EncryptedModelKey\.Nonce') carries the 12-byte nonce as Base64. [Version](DiGi.Harness.Classes.md#DiGi.Harness.Classes.EncryptedModelKey.Version 'DiGi\.Harness\.Classes\.EncryptedModelKey\.Version') names the secret that sealed the key, so bytes sealed with a rotated secret can be told apart from those sealed with the current one.
+
+```csharp
+public class EncryptedModelKey
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → EncryptedModelKey
+### Constructors
+
+<a name='DiGi.Harness.Classes.EncryptedModelKey.EncryptedModelKey(string,string,int)'></a>
+
+## EncryptedModelKey\(string, string, int\) Constructor
+
+Initializes a new instance of the [EncryptedModelKey](DiGi.Harness.Classes.md#DiGi.Harness.Classes.EncryptedModelKey 'DiGi\.Harness\.Classes\.EncryptedModelKey') class\.
+
+```csharp
+public EncryptedModelKey(string encrypted, string nonce, int version);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Classes.EncryptedModelKey.EncryptedModelKey(string,string,int).encrypted'></a>
+
+`encrypted` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The AES\-256\-GCM ciphertext of the key, followed by its 16\-byte tag, as Base64\.
+
+<a name='DiGi.Harness.Classes.EncryptedModelKey.EncryptedModelKey(string,string,int).nonce'></a>
+
+`nonce` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The 12\-byte nonce the ciphertext was sealed with, as Base64\.
+
+<a name='DiGi.Harness.Classes.EncryptedModelKey.EncryptedModelKey(string,string,int).version'></a>
+
+`version` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of the secret that sealed the key\.
+### Properties
+
+<a name='DiGi.Harness.Classes.EncryptedModelKey.Encrypted'></a>
+
+## EncryptedModelKey\.Encrypted Property
+
+Gets the AES\-256\-GCM ciphertext of the key, followed by its 16\-byte tag, as Base64\.
+
+```csharp
+public string Encrypted { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Harness.Classes.EncryptedModelKey.Nonce'></a>
+
+## EncryptedModelKey\.Nonce Property
+
+Gets the 12\-byte nonce the ciphertext was sealed with, as Base64\.
+
+```csharp
+public string Nonce { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Harness.Classes.EncryptedModelKey.Version'></a>
+
+## EncryptedModelKey\.Version Property
+
+Gets the number of the secret that sealed the key\.
+
+```csharp
+public int Version { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.Harness.Classes.ErrorEvent'></a>
 
 ## ErrorEvent Class
@@ -1410,6 +1494,189 @@ public DiGi.Harness.Enums.Role Role { get; }
 
 #### Property Value
 [Role](DiGi.Harness.Enums.md#DiGi.Harness.Enums.Role 'DiGi\.Harness\.Enums\.Role')
+
+<a name='DiGi.Harness.Classes.ModelKeySecret'></a>
+
+## ModelKeySecret Class
+
+One numbered secret of the web server's ModelKeys\.json file, which encrypts the API keys of users' AI models\.
+
+The value is a secret: it must never be logged, printed, echoed in an error message or written to any diagnostic output. Only the number of the secret is safe to show.
+
+```csharp
+public class ModelKeySecret : DiGi.Core.Classes.SerializableObject, DiGi.Harness.Interfaces.IHarnessSerializableObject, DiGi.Harness.Interfaces.IHarnessObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → ModelKeySecret
+
+Implements [IHarnessSerializableObject](DiGi.Harness.Interfaces.md#DiGi.Harness.Interfaces.IHarnessSerializableObject 'DiGi\.Harness\.Interfaces\.IHarnessSerializableObject'), [IHarnessObject](DiGi.Harness.Interfaces.md#DiGi.Harness.Interfaces.IHarnessObject 'DiGi\.Harness\.Interfaces\.IHarnessObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Harness.Classes.ModelKeySecret.ModelKeySecret(DiGi.Harness.Classes.ModelKeySecret)'></a>
+
+## ModelKeySecret\(ModelKeySecret\) Constructor
+
+Initializes a new instance of the [ModelKeySecret](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelKeySecret 'DiGi\.Harness\.Classes\.ModelKeySecret') class by copying another instance\.
+
+```csharp
+public ModelKeySecret(DiGi.Harness.Classes.ModelKeySecret? modelKeySecret);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Classes.ModelKeySecret.ModelKeySecret(DiGi.Harness.Classes.ModelKeySecret).modelKeySecret'></a>
+
+`modelKeySecret` [ModelKeySecret](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelKeySecret 'DiGi\.Harness\.Classes\.ModelKeySecret')
+
+The instance to copy from\.
+
+<a name='DiGi.Harness.Classes.ModelKeySecret.ModelKeySecret(int,string)'></a>
+
+## ModelKeySecret\(int, string\) Constructor
+
+Initializes a new instance of the [ModelKeySecret](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelKeySecret 'DiGi\.Harness\.Classes\.ModelKeySecret') class\.
+
+```csharp
+public ModelKeySecret(int version, string? secret);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Classes.ModelKeySecret.ModelKeySecret(int,string).version'></a>
+
+`version` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of the secret, from 1; a higher number replaces a lower one\.
+
+<a name='DiGi.Harness.Classes.ModelKeySecret.ModelKeySecret(int,string).secret'></a>
+
+`secret` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+32 random bytes as Base64; the value is a secret and must never be logged\.
+
+<a name='DiGi.Harness.Classes.ModelKeySecret.ModelKeySecret(System.Text.Json.Nodes.JsonObject)'></a>
+
+## ModelKeySecret\(JsonObject\) Constructor
+
+Initializes a new instance of the [ModelKeySecret](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelKeySecret 'DiGi\.Harness\.Classes\.ModelKeySecret') class from a JSON object\.
+
+```csharp
+public ModelKeySecret(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Classes.ModelKeySecret.ModelKeySecret(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read from\.
+### Properties
+
+<a name='DiGi.Harness.Classes.ModelKeySecret.Secret'></a>
+
+## ModelKeySecret\.Secret Property
+
+Gets 32 random bytes as Base64; the value is a secret and must never be logged\.
+
+```csharp
+public string? Secret { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Harness.Classes.ModelKeySecret.Version'></a>
+
+## ModelKeySecret\.Version Property
+
+Gets the number of the secret, from 1\.
+
+```csharp
+public int Version { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Harness.Classes.ModelKeySecrets'></a>
+
+## ModelKeySecrets Class
+
+The numbered secrets of the web server's ModelKeys\.json file, which encrypt the API keys of users' AI models\.
+
+A new key is stored under the highest number so far; an older number is kept because what it sealed can still be opened. Every value is a secret: it must never be logged, printed, echoed in an error message or written to any diagnostic output. Only the numbers of the secrets are safe to show.
+
+```csharp
+public class ModelKeySecrets : DiGi.Core.Classes.SerializableObject, DiGi.Harness.Interfaces.IHarnessSerializableObject, DiGi.Harness.Interfaces.IHarnessObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → ModelKeySecrets
+
+Implements [IHarnessSerializableObject](DiGi.Harness.Interfaces.md#DiGi.Harness.Interfaces.IHarnessSerializableObject 'DiGi\.Harness\.Interfaces\.IHarnessSerializableObject'), [IHarnessObject](DiGi.Harness.Interfaces.md#DiGi.Harness.Interfaces.IHarnessObject 'DiGi\.Harness\.Interfaces\.IHarnessObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Harness.Classes.ModelKeySecrets.ModelKeySecrets(DiGi.Harness.Classes.ModelKeySecrets)'></a>
+
+## ModelKeySecrets\(ModelKeySecrets\) Constructor
+
+Initializes a new instance of the [ModelKeySecrets](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelKeySecrets 'DiGi\.Harness\.Classes\.ModelKeySecrets') class by copying another instance\.
+
+```csharp
+public ModelKeySecrets(DiGi.Harness.Classes.ModelKeySecrets? modelKeySecrets);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Classes.ModelKeySecrets.ModelKeySecrets(DiGi.Harness.Classes.ModelKeySecrets).modelKeySecrets'></a>
+
+`modelKeySecrets` [ModelKeySecrets](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelKeySecrets 'DiGi\.Harness\.Classes\.ModelKeySecrets')
+
+The instance to copy from\.
+
+<a name='DiGi.Harness.Classes.ModelKeySecrets.ModelKeySecrets(System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ModelKeySecret_)'></a>
+
+## ModelKeySecrets\(IEnumerable\<ModelKeySecret\>\) Constructor
+
+Initializes a new instance of the [ModelKeySecrets](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelKeySecrets 'DiGi\.Harness\.Classes\.ModelKeySecrets') class\.
+
+```csharp
+public ModelKeySecrets(System.Collections.Generic.IEnumerable<DiGi.Harness.Classes.ModelKeySecret>? secrets);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Classes.ModelKeySecrets.ModelKeySecrets(System.Collections.Generic.IEnumerable_DiGi.Harness.Classes.ModelKeySecret_).secrets'></a>
+
+`secrets` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[ModelKeySecret](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelKeySecret 'DiGi\.Harness\.Classes\.ModelKeySecret')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The numbered secrets; null or empty keeps no secret\.
+
+<a name='DiGi.Harness.Classes.ModelKeySecrets.ModelKeySecrets(System.Text.Json.Nodes.JsonObject)'></a>
+
+## ModelKeySecrets\(JsonObject\) Constructor
+
+Initializes a new instance of the [ModelKeySecrets](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelKeySecrets 'DiGi\.Harness\.Classes\.ModelKeySecrets') class from a JSON object\.
+
+```csharp
+public ModelKeySecrets(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Classes.ModelKeySecrets.ModelKeySecrets(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read from\.
+### Properties
+
+<a name='DiGi.Harness.Classes.ModelKeySecrets.Secrets'></a>
+
+## ModelKeySecrets\.Secrets Property
+
+Gets the numbered secrets; null or empty keeps no secret\.
+
+```csharp
+public System.Collections.Generic.IReadOnlyList<DiGi.Harness.Classes.ModelKeySecret>? Secrets { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[ModelKeySecret](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelKeySecret 'DiGi\.Harness\.Classes\.ModelKeySecret')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
 
 <a name='DiGi.Harness.Classes.ProviderConfiguration'></a>
 

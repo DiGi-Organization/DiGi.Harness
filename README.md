@@ -8,6 +8,7 @@ A natural-language harness for DiGi applications: a protocol-agnostic client tha
 - **Export:** `Create.ConversationExport` / `Query.Export` build a shareable copy of a conversation — `Messages` (text only) or `Full` (complete thinking, tool calls and tool results); signatures and redacted thinking never leave.
 - **Agent loop:** `Modify.RunTurnAsync` streams events (steps, thinking, tool calls, text, usage, elapsed time) and runs tools in parallel, up to a configured iteration limit.
 - **OpenAPI tools:** `Create.OpenApiIndex`, `DescribeEndpointTool` and `CallEndpointTool` expose a Swagger-described WebAPI to the model, restricted to a path prefix and to GET or allowlisted POST endpoints.
+- **Users' own model keys:** `Create.EncryptedModelKey` seals an API key with AES-256-GCM, bound to the account, the connection and the service; `Query.TryDecryptModelKey` opens it. The secrets come from `ModelKeys.json` on the web server (`Create.ModelKeySecrets`): the file the environment variable `DIGI_MODEL_KEYS_PATH` names, else one beside the application. Format: `{ "Secrets": [ { "Version": 1, "Secret": "<32 random bytes as Base64>" } ] }`. A new secret gets a higher `Version`; the old one stays in the file while any key sealed with it is stored. Never commit the file, and keep it outside folders a deploy wipes.
 
 The ASP.NET layer (chat controller, sessions, chat widget) lives in [DiGi.Harness.WebAPI](https://github.com/DiGi-Organization/DiGi.Harness.WebAPI).
 

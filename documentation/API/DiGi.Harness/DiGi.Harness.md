@@ -204,6 +204,51 @@ The version of the harness that produced the export \(for example the assembly i
 [ConversationExport](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ConversationExport 'DiGi\.Harness\.Classes\.ConversationExport')  
 The export, or null when [conversation](DiGi.Harness.md#DiGi.Harness.Create.ConversationExport(DiGi.Harness.Classes.Conversation,DiGi.Harness.Enums.ExportMode,System.DateTimeOffset,string).conversation 'DiGi\.Harness\.Create\.ConversationExport\(DiGi\.Harness\.Classes\.Conversation, DiGi\.Harness\.Enums\.ExportMode, System\.DateTimeOffset, string\)\.conversation') is null\.
 
+<a name='DiGi.Harness.Create.EncryptedModelKey(thisDiGi.Harness.Classes.ModelKeySecrets,string,string,System.Guid,string)'></a>
+
+## Create\.EncryptedModelKey\(this ModelKeySecrets, string, string, Guid, string\) Method
+
+Seals the API key of a user's AI model with AES\-256\-GCM, bound to its account, connection and service \([ModelKeyAssociatedData\(string, Guid, string\)](DiGi.Harness.md#DiGi.Harness.Query.ModelKeyAssociatedData(string,System.Guid,string) 'DiGi\.Harness\.Query\.ModelKeyAssociatedData\(string, System\.Guid, string\)')\)\. The secret with the highest number is used, with a new random nonce each time\.
+
+```csharp
+public static DiGi.Harness.Classes.EncryptedModelKey? EncryptedModelKey(this DiGi.Harness.Classes.ModelKeySecrets? modelKeySecrets, string? key, string? account, System.Guid id, string? service);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Create.EncryptedModelKey(thisDiGi.Harness.Classes.ModelKeySecrets,string,string,System.Guid,string).modelKeySecrets'></a>
+
+`modelKeySecrets` [ModelKeySecrets](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelKeySecrets 'DiGi\.Harness\.Classes\.ModelKeySecrets')
+
+The secrets of the web server\.
+
+<a name='DiGi.Harness.Create.EncryptedModelKey(thisDiGi.Harness.Classes.ModelKeySecrets,string,string,System.Guid,string).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The API key in the clear\. It is not kept, logged or put into an error\.
+
+<a name='DiGi.Harness.Create.EncryptedModelKey(thisDiGi.Harness.Classes.ModelKeySecrets,string,string,System.Guid,string).account'></a>
+
+`account` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The account that owns the connection\.
+
+<a name='DiGi.Harness.Create.EncryptedModelKey(thisDiGi.Harness.Classes.ModelKeySecrets,string,string,System.Guid,string).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The identifier of the connection\.
+
+<a name='DiGi.Harness.Create.EncryptedModelKey(thisDiGi.Harness.Classes.ModelKeySecrets,string,string,System.Guid,string).service'></a>
+
+`service` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the service the key belongs to\.
+
+#### Returns
+[EncryptedModelKey](DiGi.Harness.Classes.md#DiGi.Harness.Classes.EncryptedModelKey 'DiGi\.Harness\.Classes\.EncryptedModelKey')  
+The sealed key, or null when there is no usable secret, no key, or the account, identifier or service cannot be bound\.
+
 <a name='DiGi.Harness.Create.HarnessConfiguration(string)'></a>
 
 ## Create\.HarnessConfiguration\(string\) Method
@@ -255,6 +300,31 @@ The request body built by [ToAnthropic\_JsonObject\(this Conversation, ProviderC
 #### Returns
 [System\.Net\.Http\.HttpRequestMessage](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httprequestmessage 'System\.Net\.Http\.HttpRequestMessage')  
 The request, or null when the provider is not usable or the body is null\.
+
+<a name='DiGi.Harness.Create.ModelKeySecrets(string)'></a>
+
+## Create\.ModelKeySecrets\(string\) Method
+
+Loads the numbered secrets that seal the API keys of users' AI models from `ModelKeys.json`\.
+
+One file is read: [path](DiGi.Harness.md#DiGi.Harness.Create.ModelKeySecrets(string).path 'DiGi\.Harness\.Create\.ModelKeySecrets\(string\)\.path') when given; else the file the environment variable [EnvironmentVariableName](DiGi.Harness.Constants.md#DiGi.Harness.Constants.ModelKey.EnvironmentVariableName 'DiGi\.Harness\.Constants\.ModelKey\.EnvironmentVariableName') names; else `ModelKeys.json` in the application base directory, or in the working directory. A named file that is missing is not replaced by another one, so an old copy never seals a key.
+
+Fails closed: a missing or unreadable file, no secret at all, a number outside 1 to 32767 or used twice, or a secret that is not [SecretByteCount](DiGi.Harness.Constants.md#DiGi.Harness.Constants.ModelKey.SecretByteCount 'DiGi\.Harness\.Constants\.ModelKey\.SecretByteCount') bytes of Base64 answers null. The log names the path and the kind of failure, never the content.
+
+```csharp
+public static DiGi.Harness.Classes.ModelKeySecrets? ModelKeySecrets(string? path=null);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Create.ModelKeySecrets(string).path'></a>
+
+`path` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+An explicit path to the file, or null to use the default locations\.
+
+#### Returns
+[ModelKeySecrets](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelKeySecrets 'DiGi\.Harness\.Classes\.ModelKeySecrets')  
+The secrets, or null when no usable file was read\.
 
 <a name='DiGi.Harness.Create.OpenApiIndex(thisSystem.Text.Json.Nodes.JsonObject,string,System.Collections.Generic.IEnumerable_string_)'></a>
 
@@ -777,6 +847,39 @@ The provider\.
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when the provider can be called\.
 
+<a name='DiGi.Harness.Query.ModelKeyAssociatedData(string,System.Guid,string)'></a>
+
+## Query\.ModelKeyAssociatedData\(string, Guid, string\) Method
+
+The associated data of AES\-GCM that binds a sealed key to its account, connection and service, so a copy in another row does not open: the UTF\-8 bytes of [AssociatedDataPrefix](DiGi.Harness.Constants.md#DiGi.Harness.Constants.ModelKey.AssociatedDataPrefix 'DiGi\.Harness\.Constants\.ModelKey\.AssociatedDataPrefix'), the account, the connection identifier in the "D" format and the service, each on its own line\.
+
+```csharp
+public static byte[]? ModelKeyAssociatedData(string? account, System.Guid id, string? service);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Query.ModelKeyAssociatedData(string,System.Guid,string).account'></a>
+
+`account` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The account that owns the connection: the email of the session, as the service answers it\. Compared exactly\.
+
+<a name='DiGi.Harness.Query.ModelKeyAssociatedData(string,System.Guid,string).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The identifier of the connection\.
+
+<a name='DiGi.Harness.Query.ModelKeyAssociatedData(string,System.Guid,string).service'></a>
+
+`service` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the service the key belongs to, exactly as it is stored\.
+
+#### Returns
+[System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')  
+The bytes, or null when a part is missing, blank or holds a control character, or the identifier is empty\.
+
 <a name='DiGi.Harness.Query.Operation(thisSystem.Text.Json.Nodes.JsonObject,string,string)'></a>
 
 ## Query\.Operation\(this JsonObject, string, string\) Method
@@ -1001,6 +1104,71 @@ The token that cancels the reading\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The text; empty when there is no body or [maxBytes](DiGi.Harness.md#DiGi.Harness.Query.TextAsync(thisSystem.Net.Http.HttpContent,int,System.Threading.CancellationToken).maxBytes 'DiGi\.Harness\.Query\.TextAsync\(this System\.Net\.Http\.HttpContent, int, System\.Threading\.CancellationToken\)\.maxBytes') is zero or less\.
+
+<a name='DiGi.Harness.Query.TryDecryptModelKey(thisDiGi.Harness.Classes.ModelKeySecrets,string,string,int,string,System.Guid,string,string)'></a>
+
+## Query\.TryDecryptModelKey\(this ModelKeySecrets, string, string, int, string, Guid, string, string\) Method
+
+Opens a key sealed by [EncryptedModelKey\(this ModelKeySecrets, string, string, Guid, string\)](DiGi.Harness.md#DiGi.Harness.Create.EncryptedModelKey(thisDiGi.Harness.Classes.ModelKeySecrets,string,string,System.Guid,string) 'DiGi\.Harness\.Create\.EncryptedModelKey\(this DiGi\.Harness\.Classes\.ModelKeySecrets, string, string, System\.Guid, string\)') with the secret of the stored number\.
+
+It answers false, never an exception, for anything that does not open: an unknown secret number, a changed byte, another account, connection or service, or a value that is not Base64 or of the wrong size.
+
+```csharp
+public static bool TryDecryptModelKey(this DiGi.Harness.Classes.ModelKeySecrets? modelKeySecrets, string? encrypted, string? nonce, int version, string? account, System.Guid id, string? service, out string? key);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Query.TryDecryptModelKey(thisDiGi.Harness.Classes.ModelKeySecrets,string,string,int,string,System.Guid,string,string).modelKeySecrets'></a>
+
+`modelKeySecrets` [ModelKeySecrets](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ModelKeySecrets 'DiGi\.Harness\.Classes\.ModelKeySecrets')
+
+The secrets of the web server\.
+
+<a name='DiGi.Harness.Query.TryDecryptModelKey(thisDiGi.Harness.Classes.ModelKeySecrets,string,string,int,string,System.Guid,string,string).encrypted'></a>
+
+`encrypted` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The ciphertext followed by its tag, as Base64\.
+
+<a name='DiGi.Harness.Query.TryDecryptModelKey(thisDiGi.Harness.Classes.ModelKeySecrets,string,string,int,string,System.Guid,string,string).nonce'></a>
+
+`nonce` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The nonce, as Base64\.
+
+<a name='DiGi.Harness.Query.TryDecryptModelKey(thisDiGi.Harness.Classes.ModelKeySecrets,string,string,int,string,System.Guid,string,string).version'></a>
+
+`version` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of the secret the key was sealed with\.
+
+<a name='DiGi.Harness.Query.TryDecryptModelKey(thisDiGi.Harness.Classes.ModelKeySecrets,string,string,int,string,System.Guid,string,string).account'></a>
+
+`account` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The account that owns the connection\.
+
+<a name='DiGi.Harness.Query.TryDecryptModelKey(thisDiGi.Harness.Classes.ModelKeySecrets,string,string,int,string,System.Guid,string,string).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The identifier of the connection\.
+
+<a name='DiGi.Harness.Query.TryDecryptModelKey(thisDiGi.Harness.Classes.ModelKeySecrets,string,string,int,string,System.Guid,string,string).service'></a>
+
+`service` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the service the key belongs to\.
+
+<a name='DiGi.Harness.Query.TryDecryptModelKey(thisDiGi.Harness.Classes.ModelKeySecrets,string,string,int,string,System.Guid,string,string).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The API key in the clear, or null when it did not open\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the key was opened; otherwise, false\.
 
 <a name='DiGi.Harness.Query.WithoutKey(thisstring,string)'></a>
 

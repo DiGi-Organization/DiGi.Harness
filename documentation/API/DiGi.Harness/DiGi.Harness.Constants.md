@@ -318,6 +318,97 @@ public const string Harness = "Harness.json";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Harness.Constants.FileName.ModelKeys'></a>
+
+## FileName\.ModelKeys Field
+
+The JSON file holding the numbered secrets that seal the API keys of users' AI models; it exists only on the web server and, for development, in `user files/`\.
+
+```csharp
+public const string ModelKeys = "ModelKeys.json";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Harness.Constants.ModelKey'></a>
+
+## ModelKey Class
+
+Constants of sealing the API key of a user's AI model \(AES\-256\-GCM\)\. The sizes are the contract of DiGi\.User\.WebAPI, which stores the result\.
+
+```csharp
+public static class ModelKey
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → ModelKey
+### Fields
+
+<a name='DiGi.Harness.Constants.ModelKey.AssociatedDataPrefix'></a>
+
+## ModelKey\.AssociatedDataPrefix Field
+
+The text that starts the associated data, so a later change of its layout cannot open what this one sealed\.
+
+```csharp
+public const string AssociatedDataPrefix = "digi-model-key/1";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Harness.Constants.ModelKey.EnvironmentVariableName'></a>
+
+## ModelKey\.EnvironmentVariableName Field
+
+The environment variable naming the file of [ModelKeys](DiGi.Harness.Constants.md#DiGi.Harness.Constants.FileName.ModelKeys 'DiGi\.Harness\.Constants\.FileName\.ModelKeys'); when it is set, only that file is read\.
+
+```csharp
+public const string EnvironmentVariableName = "DIGI_MODEL_KEYS_PATH";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Harness.Constants.ModelKey.NonceByteCount'></a>
+
+## ModelKey\.NonceByteCount Field
+
+The size of the nonce, in bytes\.
+
+```csharp
+public const int NonceByteCount = 12;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Harness.Constants.ModelKey.SecretByteCount'></a>
+
+## ModelKey\.SecretByteCount Field
+
+The size of one secret, in bytes\.
+
+```csharp
+public const int SecretByteCount = 32;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Harness.Constants.ModelKey.TagByteCount'></a>
+
+## ModelKey\.TagByteCount Field
+
+The size of the authentication tag appended to the ciphertext, in bytes\.
+
+```csharp
+public const int TagByteCount = 16;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.Harness.Constants.OpenAI'></a>
 
 ## OpenAI Class
