@@ -43,7 +43,7 @@ namespace DiGi.Harness
             CompletionResult completionResult = await CallAsync(toolDefinitions_Test).ConfigureAwait(false);
 
             bool toolsRefused = false;
-            if (completionResult.ErrorCategory is not (ErrorCategory.Undefined or ErrorCategory.KeyRefused or ErrorCategory.LimitReached) && Contains(completionResult.ErrorMessage, Constants.ModelTest.ToolsUnsupportedTexts))
+            if (completionResult.ErrorCategory is not (ErrorCategory.Undefined or ErrorCategory.KeyRefused or ErrorCategory.LimitReached or ErrorCategory.TooManyRequests) && Contains(completionResult.ErrorMessage, Constants.ModelTest.ToolsUnsupportedTexts))
             {
                 toolsRefused = true;
                 completionResult = await CallAsync([]).ConfigureAwait(false);
@@ -57,7 +57,7 @@ namespace DiGi.Harness
                     ErrorCategory.KeyRefused => ModelTestOutcome.KeyRefused,
                     ErrorCategory.InvalidConfiguration => ModelTestOutcome.Undefined,
                     // The service asks to wait or the account is out of credit: this says nothing about the model.
-                    ErrorCategory.LimitReached => ModelTestOutcome.Undefined,
+                    ErrorCategory.LimitReached or ErrorCategory.TooManyRequests => ModelTestOutcome.Undefined,
                     _ when Contains(completionResult.ErrorMessage, Constants.ModelTest.ContextTooSmallTexts) => ModelTestOutcome.ContextTooSmall,
                     _ => ModelTestOutcome.NoAnswer,
                 };

@@ -107,7 +107,7 @@ The provider refused the API key \(missing, wrong, revoked or without the needed
 
 `LimitReached` 8
 
-A limit of the account at the provider is reached: requests per minute, a spending limit, or no credit left\.
+A limit of the account at the provider is reached: a quota, a spending limit, or no credit left\. Requests per minute are [TooManyRequests](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.TooManyRequests 'DiGi\.Harness\.Enums\.ErrorCategory\.TooManyRequests')\.
 
 <a name='DiGi.Harness.Enums.ErrorCategory.AnswerTooLong'></a>
 
@@ -126,6 +126,18 @@ The account's own daily limit at the host is used up, as opposed to a limit at t
 `ModelNotFound` 11
 
 The provider no longer offers the model, or never did\.
+
+<a name='DiGi.Harness.Enums.ErrorCategory.TooManyRequests'></a>
+
+`TooManyRequests` 12
+
+The provider asks to wait: too many requests in a short time, as opposed to a limit or credit that is used up \([LimitReached](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.LimitReached 'DiGi\.Harness\.Enums\.ErrorCategory\.LimitReached')\)\.
+
+<a name='DiGi.Harness.Enums.ErrorCategory.HostFault'></a>
+
+`HostFault` 13
+
+The host itself failed; nothing is known to be wrong at the provider\.
 
 <a name='DiGi.Harness.Enums.ExportMode'></a>
 

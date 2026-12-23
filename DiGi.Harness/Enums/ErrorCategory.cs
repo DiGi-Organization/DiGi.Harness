@@ -46,7 +46,7 @@ namespace DiGi.Harness.Enums
         KeyRefused,
 
         /// <summary>
-        /// A limit of the account at the provider is reached: requests per minute, a spending limit, or no credit left.
+        /// A limit of the account at the provider is reached: a quota, a spending limit, or no credit left. Requests per minute are <see cref="TooManyRequests"/>.
         /// </summary>
         LimitReached,
 
@@ -64,5 +64,15 @@ namespace DiGi.Harness.Enums
         /// The provider no longer offers the model, or never did.
         /// </summary>
         ModelNotFound,
+
+        /// <summary>
+        /// The provider asks to wait: too many requests in a short time, as opposed to a limit or credit that is used up (<see cref="LimitReached"/>).
+        /// </summary>
+        TooManyRequests,
+
+        /// <summary>
+        /// The host itself failed; nothing is known to be wrong at the provider.
+        /// </summary>
+        HostFault,
     }
 }

@@ -16,7 +16,7 @@ namespace DiGi.Harness
     {
         /// <summary>
         /// Sends one streamed model request and reads the response to its end, emitting text and thinking events as they arrive.
-        /// <para>Failures are returned, not thrown: no answer (connection failure, timeout, a dropped stream) is <see cref="ErrorCategory.Unavailable"/>; a failure status or an error event inside the stream is <see cref="ErrorCategory.KeyRefused"/>, <see cref="ErrorCategory.LimitReached"/> or otherwise <see cref="ErrorCategory.UpstreamFault"/>; an answer above <see cref="Constants.Default.MaxAnswerCharacters"/> is <see cref="ErrorCategory.AnswerTooLong"/> and is dropped. Error messages quote at most a short part of the upstream body, and keys are removed from it (<see cref="Query.WithoutKey(string?, string?)"/>). Only a requested cancellation is rethrown.</para>
+        /// <para>Failures are returned, not thrown: no answer (connection failure, timeout, a dropped stream) is <see cref="ErrorCategory.Unavailable"/>; a failure status or an error event inside the stream is <see cref="ErrorCategory.KeyRefused"/>, <see cref="ErrorCategory.LimitReached"/>, <see cref="ErrorCategory.TooManyRequests"/>, <see cref="ErrorCategory.ModelNotFound"/> or otherwise <see cref="ErrorCategory.UpstreamFault"/>; an answer above <see cref="Constants.Default.MaxAnswerCharacters"/> is <see cref="ErrorCategory.AnswerTooLong"/> and is dropped. Error messages quote at most a short part of the upstream body, and keys are removed from it (<see cref="Query.WithoutKey(string?, string?)"/>). Only a requested cancellation is rethrown.</para>
         /// <para>The client must not follow redirects: .NET would pass the <c>x-api-key</c> header and the conversation on to the other address. A redirect is then a failure status like any other.</para>
         /// </summary>
         /// <param name="httpClient">The HTTP client; its timeout bounds the whole request.</param>
@@ -178,6 +178,7 @@ namespace DiGi.Harness
                 {
                     ErrorCategory.KeyRefused => "The model provider refused the key",
                     ErrorCategory.LimitReached => "The limit or the credit at the model provider is used up",
+                    ErrorCategory.TooManyRequests => "The model provider asks to wait",
                     ErrorCategory.ModelNotFound => "The model provider does not offer this model",
                     _ => title,
                 };
