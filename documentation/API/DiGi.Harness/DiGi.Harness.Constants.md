@@ -134,6 +134,19 @@ public static class Default
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Default
 ### Fields
 
+<a name='DiGi.Harness.Constants.Default.CharactersPerToken'></a>
+
+## Default\.CharactersPerToken Field
+
+How many characters are taken for one token where a provider has not reported the count\.
+
+```csharp
+public const int CharactersPerToken = 4;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.Harness.Constants.Default.FinalStepPrompt'></a>
 
 ## Default\.FinalStepPrompt Field

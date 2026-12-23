@@ -11,7 +11,7 @@ namespace DiGi.Harness
     {
         /// <summary>
         /// Builds the body of a streamed OpenAI Chat Completions request (<c>POST /chat/completions</c>) from a conversation.
-        /// <para>Tool results become <c>role: tool</c> messages placed before any user text of the same message. Assistant tool calls carry their input as the <c>arguments</c> string. Reasoning is replayed as <c>reasoning_content</c> only when <see cref="ProviderConfiguration.ReplayReasoning"/> is set (DeepSeek thinking mode with tools needs it; most servers ignore or reject it). Effort goes to <c>reasoning_effort</c>; usage is requested with <c>stream_options.include_usage</c>.</para>
+        /// <para>Tool results become <c>role: tool</c> messages placed before any user text of the same message. Assistant tool calls carry their input as the <c>arguments</c> string. Reasoning is replayed as <c>reasoning_content</c> only when <see cref="ProviderConfiguration.ReplayReasoning"/> is set (DeepSeek thinking mode with tools needs it; most servers ignore or reject it). Effort goes to <c>reasoning_effort</c>; usage is requested with <c>stream_options.include_usage</c>. The output limit is <c>max_tokens</c>, or <c>max_completion_tokens</c> when <see cref="ProviderConfiguration.SendMaxCompletionTokens"/> is set.</para>
         /// </summary>
         /// <param name="conversation">The conversation.</param>
         /// <param name="providerConfiguration">The provider.</param>
@@ -29,7 +29,7 @@ namespace DiGi.Harness
             JsonObject result = new()
             {
                 ["model"] = providerConfiguration.Model,
-                ["max_tokens"] = providerConfiguration.MaxTokens > 0 ? providerConfiguration.MaxTokens : Constants.Default.MaxTokens,
+                [providerConfiguration.SendMaxCompletionTokens ? "max_completion_tokens" : "max_tokens"] = providerConfiguration.MaxTokens > 0 ? providerConfiguration.MaxTokens : Constants.Default.MaxTokens,
                 ["stream"] = true,
                 ["stream_options"] = new JsonObject { ["include_usage"] = true },
             };

@@ -230,6 +230,11 @@ namespace DiGi.Harness.Constants
         public const int MaxTokens = 16000;
 
         /// <summary>
+        /// How many characters are taken for one token where a provider has not reported the count.
+        /// </summary>
+        public const int CharactersPerToken = 4;
+
+        /// <summary>
         /// The default timeout of one model request, in seconds.
         /// </summary>
         public const int RequestTimeoutSeconds = 300;

@@ -33,6 +33,9 @@ namespace DiGi.Harness.Classes
         [JsonInclude, JsonPropertyName(nameof(ReplayReasoning))]
         private readonly bool replayReasoning;
 
+        [JsonInclude, JsonPropertyName(nameof(SendMaxCompletionTokens))]
+        private readonly bool sendMaxCompletionTokens;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="UserProvider"/> class.
         /// </summary>
@@ -43,7 +46,16 @@ namespace DiGi.Harness.Classes
         /// <param name="keyUri">The page of the service where a user creates a key.</param>
         /// <param name="maxTokens">The maximum number of output tokens of one request; 0 uses the default. For a service whose models refuse the default.</param>
         /// <param name="replayReasoning">Whether the reasoning of earlier turns is sent back, as some OpenAI-compatible services require (see <see cref="ProviderConfiguration.ReplayReasoning"/>).</param>
-        public UserProvider(string? name, string? displayName, Protocol protocol, string? baseUri, string? keyUri, int maxTokens, bool replayReasoning)
+        /// <param name="sendMaxCompletionTokens">Whether the output limit is sent as <c>max_completion_tokens</c> instead of <c>max_tokens</c> (OpenAI protocol only). OpenAI's newer models refuse <c>max_tokens</c>; most other services know only that one.</param>
+        public UserProvider(
+            string? name,
+            string? displayName,
+            Protocol protocol,
+            string? baseUri,
+            string? keyUri,
+            int maxTokens,
+            bool replayReasoning,
+            bool sendMaxCompletionTokens = false)
         {
             this.name = name;
             this.displayName = displayName;
@@ -52,6 +64,7 @@ namespace DiGi.Harness.Classes
             this.keyUri = keyUri;
             this.maxTokens = maxTokens;
             this.replayReasoning = replayReasoning;
+            this.sendMaxCompletionTokens = sendMaxCompletionTokens;
         }
 
         /// <summary>
@@ -70,6 +83,7 @@ namespace DiGi.Harness.Classes
                 keyUri = userProvider.keyUri;
                 maxTokens = userProvider.maxTokens;
                 replayReasoning = userProvider.replayReasoning;
+                sendMaxCompletionTokens = userProvider.sendMaxCompletionTokens;
             }
         }
 
@@ -123,5 +137,11 @@ namespace DiGi.Harness.Classes
         /// </summary>
         [JsonIgnore]
         public bool ReplayReasoning => replayReasoning;
+
+        /// <summary>
+        /// Gets a value indicating whether the output limit is sent as <c>max_completion_tokens</c> instead of <c>max_tokens</c> (OpenAI protocol only).
+        /// </summary>
+        [JsonIgnore]
+        public bool SendMaxCompletionTokens => sendMaxCompletionTokens;
     }
 }

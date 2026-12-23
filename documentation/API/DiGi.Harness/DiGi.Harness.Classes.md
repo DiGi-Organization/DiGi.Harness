@@ -1899,94 +1899,100 @@ public ProviderConfiguration(DiGi.Harness.Classes.ProviderConfiguration? provide
 
 The instance to copy from\.
 
-<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool)'></a>
+<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool,bool)'></a>
 
-## ProviderConfiguration\(string, string, Protocol, string, string, string, string, int, string, bool, bool, bool, bool\) Constructor
+## ProviderConfiguration\(string, string, Protocol, string, string, string, string, int, string, bool, bool, bool, bool, bool\) Constructor
 
 Initializes a new instance of the [ProviderConfiguration](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ProviderConfiguration 'DiGi\.Harness\.Classes\.ProviderConfiguration') class\.
 
 ```csharp
-public ProviderConfiguration(string? name, string? displayName, DiGi.Harness.Enums.Protocol protocol, string? baseUri, string? model, string? key, string? keyEnvironmentVariable, int maxTokens, string? effort, bool thinking, bool replayReasoning, bool anthropicFallbacks, bool enabled);
+public ProviderConfiguration(string? name, string? displayName, DiGi.Harness.Enums.Protocol protocol, string? baseUri, string? model, string? key, string? keyEnvironmentVariable, int maxTokens, string? effort, bool thinking, bool replayReasoning, bool anthropicFallbacks, bool enabled, bool sendMaxCompletionTokens=false);
 ```
 #### Parameters
 
-<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool).name'></a>
+<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool,bool).name'></a>
 
 `name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The unique name clients select the provider by\.
 
-<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool).displayName'></a>
+<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool,bool).displayName'></a>
 
 `displayName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The name shown to users\.
 
-<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool).protocol'></a>
+<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool,bool).protocol'></a>
 
 `protocol` [Protocol](DiGi.Harness.Enums.md#DiGi.Harness.Enums.Protocol 'DiGi\.Harness\.Enums\.Protocol')
 
 The wire protocol\.
 
-<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool).baseUri'></a>
+<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool,bool).baseUri'></a>
 
 `baseUri` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The base URI: for [Anthropic](DiGi.Harness.Enums.md#DiGi.Harness.Enums.Protocol.Anthropic 'DiGi\.Harness\.Enums\.Protocol\.Anthropic') without `/v1` \(`https://api.anthropic.com`\), for [OpenAI](DiGi.Harness.Enums.md#DiGi.Harness.Enums.Protocol.OpenAI 'DiGi\.Harness\.Enums\.Protocol\.OpenAI') including it \(`http://localhost:1234/v1`\)\.
 
-<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool).model'></a>
+<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool,bool).model'></a>
 
 `model` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The model identifier sent to the provider\.
 
-<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool).key'></a>
+<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool,bool).key'></a>
 
 `key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The API key, or null for a local server that needs none\.
 
-<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool).keyEnvironmentVariable'></a>
+<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool,bool).keyEnvironmentVariable'></a>
 
 `keyEnvironmentVariable` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
-The environment variable holding the API key, read when [key](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool).key 'DiGi\.Harness\.Classes\.ProviderConfiguration\.ProviderConfiguration\(string, string, DiGi\.Harness\.Enums\.Protocol, string, string, string, string, int, string, bool, bool, bool, bool\)\.key') is empty\.
+The environment variable holding the API key, read when [key](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool,bool).key 'DiGi\.Harness\.Classes\.ProviderConfiguration\.ProviderConfiguration\(string, string, DiGi\.Harness\.Enums\.Protocol, string, string, string, string, int, string, bool, bool, bool, bool, bool\)\.key') is empty\.
 
-<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool).maxTokens'></a>
+<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool,bool).maxTokens'></a>
 
 `maxTokens` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The maximum number of output tokens of one request; zero or less uses the default\.
 
-<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool).effort'></a>
+<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool,bool).effort'></a>
 
 `effort` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The effort level \(`low` to `max`\), sent as `output_config.effort` \(Anthropic\) or `reasoning_effort` \(OpenAI\); null sends nothing\.
 
-<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool).thinking'></a>
+<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool,bool).thinking'></a>
 
 `thinking` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 Whether summarized adaptive thinking is requested \(Anthropic protocol only\)\.
 
-<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool).replayReasoning'></a>
+<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool,bool).replayReasoning'></a>
 
 `replayReasoning` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 Whether reasoning text is sent back as `reasoning_content` \(OpenAI protocol; DeepSeek thinking mode with tools needs it\)\.
 
-<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool).anthropicFallbacks'></a>
+<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool,bool).anthropicFallbacks'></a>
 
 `anthropicFallbacks` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 Whether server\-side refusal fallbacks are requested \(Anthropic first\-party API only; compatible endpoints reject the field\)\.
 
-<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool).enabled'></a>
+<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool,bool).enabled'></a>
 
 `enabled` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 Whether the provider can be selected\.
+
+<a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(string,string,DiGi.Harness.Enums.Protocol,string,string,string,string,int,string,bool,bool,bool,bool,bool).sendMaxCompletionTokens'></a>
+
+`sendMaxCompletionTokens` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether the output limit is sent as `max_completion_tokens` instead of `max_tokens` \(OpenAI protocol only\)\. OpenAI's newer models refuse `max_tokens`; most other services know only that one\.
 
 <a name='DiGi.Harness.Classes.ProviderConfiguration.ProviderConfiguration(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -2157,6 +2163,19 @@ Gets a value indicating whether reasoning text is sent back as `reasoning_conten
 
 ```csharp
 public bool ReplayReasoning { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Harness.Classes.ProviderConfiguration.SendMaxCompletionTokens'></a>
+
+## ProviderConfiguration\.SendMaxCompletionTokens Property
+
+Gets a value indicating whether the output limit is sent as `max_completion_tokens` instead of `max_tokens` \(OpenAI protocol only\)\.
+
+```csharp
+public bool SendMaxCompletionTokens { get; }
 ```
 
 #### Property Value
@@ -4153,58 +4172,64 @@ public UserProvider(DiGi.Harness.Classes.UserProvider? userProvider);
 
 The instance to copy from\.
 
-<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool)'></a>
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool,bool)'></a>
 
-## UserProvider\(string, string, Protocol, string, string, int, bool\) Constructor
+## UserProvider\(string, string, Protocol, string, string, int, bool, bool\) Constructor
 
 Initializes a new instance of the [UserProvider](DiGi.Harness.Classes.md#DiGi.Harness.Classes.UserProvider 'DiGi\.Harness\.Classes\.UserProvider') class\.
 
 ```csharp
-public UserProvider(string? name, string? displayName, DiGi.Harness.Enums.Protocol protocol, string? baseUri, string? keyUri, int maxTokens, bool replayReasoning);
+public UserProvider(string? name, string? displayName, DiGi.Harness.Enums.Protocol protocol, string? baseUri, string? keyUri, int maxTokens, bool replayReasoning, bool sendMaxCompletionTokens=false);
 ```
 #### Parameters
 
-<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool).name'></a>
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool,bool).name'></a>
 
 `name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The unique name a connection is stored with; renaming it makes the existing connections unusable\.
 
-<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool).displayName'></a>
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool,bool).displayName'></a>
 
 `displayName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The name shown to users\.
 
-<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool).protocol'></a>
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool,bool).protocol'></a>
 
 `protocol` [Protocol](DiGi.Harness.Enums.md#DiGi.Harness.Enums.Protocol 'DiGi\.Harness\.Enums\.Protocol')
 
 The wire protocol\.
 
-<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool).baseUri'></a>
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool,bool).baseUri'></a>
 
 `baseUri` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The base URI, in the form described at [BaseUri](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ProviderConfiguration.BaseUri 'DiGi\.Harness\.Classes\.ProviderConfiguration\.BaseUri')\.
 
-<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool).keyUri'></a>
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool,bool).keyUri'></a>
 
 `keyUri` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The page of the service where a user creates a key\.
 
-<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool).maxTokens'></a>
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool,bool).maxTokens'></a>
 
 `maxTokens` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The maximum number of output tokens of one request; 0 uses the default\. For a service whose models refuse the default\.
 
-<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool).replayReasoning'></a>
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool,bool).replayReasoning'></a>
 
 `replayReasoning` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 Whether the reasoning of earlier turns is sent back, as some OpenAI\-compatible services require \(see [ReplayReasoning](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ProviderConfiguration.ReplayReasoning 'DiGi\.Harness\.Classes\.ProviderConfiguration\.ReplayReasoning')\)\.
+
+<a name='DiGi.Harness.Classes.UserProvider.UserProvider(string,string,DiGi.Harness.Enums.Protocol,string,string,int,bool,bool).sendMaxCompletionTokens'></a>
+
+`sendMaxCompletionTokens` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether the output limit is sent as `max_completion_tokens` instead of `max_tokens` \(OpenAI protocol only\)\. OpenAI's newer models refuse `max_tokens`; most other services know only that one\.
 
 <a name='DiGi.Harness.Classes.UserProvider.UserProvider(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -4310,6 +4335,19 @@ Gets a value indicating whether the reasoning of earlier turns is sent back\.
 
 ```csharp
 public bool ReplayReasoning { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Harness.Classes.UserProvider.SendMaxCompletionTokens'></a>
+
+## UserProvider\.SendMaxCompletionTokens Property
+
+Gets a value indicating whether the output limit is sent as `max_completion_tokens` instead of `max_tokens` \(OpenAI protocol only\)\.
+
+```csharp
+public bool SendMaxCompletionTokens { get; }
 ```
 
 #### Property Value

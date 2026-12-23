@@ -51,6 +51,9 @@ namespace DiGi.Harness.Classes
         [JsonInclude, JsonPropertyName(nameof(Enabled))]
         private readonly bool enabled;
 
+        [JsonInclude, JsonPropertyName(nameof(SendMaxCompletionTokens))]
+        private readonly bool sendMaxCompletionTokens;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="ProviderConfiguration"/> class.
         /// </summary>
@@ -67,6 +70,7 @@ namespace DiGi.Harness.Classes
         /// <param name="replayReasoning">Whether reasoning text is sent back as <c>reasoning_content</c> (OpenAI protocol; DeepSeek thinking mode with tools needs it).</param>
         /// <param name="anthropicFallbacks">Whether server-side refusal fallbacks are requested (Anthropic first-party API only; compatible endpoints reject the field).</param>
         /// <param name="enabled">Whether the provider can be selected.</param>
+        /// <param name="sendMaxCompletionTokens">Whether the output limit is sent as <c>max_completion_tokens</c> instead of <c>max_tokens</c> (OpenAI protocol only). OpenAI's newer models refuse <c>max_tokens</c>; most other services know only that one.</param>
         public ProviderConfiguration(
             string? name,
             string? displayName,
@@ -80,7 +84,8 @@ namespace DiGi.Harness.Classes
             bool thinking,
             bool replayReasoning,
             bool anthropicFallbacks,
-            bool enabled)
+            bool enabled,
+            bool sendMaxCompletionTokens = false)
         {
             this.name = name;
             this.displayName = displayName;
@@ -95,6 +100,7 @@ namespace DiGi.Harness.Classes
             this.replayReasoning = replayReasoning;
             this.anthropicFallbacks = anthropicFallbacks;
             this.enabled = enabled;
+            this.sendMaxCompletionTokens = sendMaxCompletionTokens;
         }
 
         /// <summary>
@@ -119,6 +125,7 @@ namespace DiGi.Harness.Classes
                 replayReasoning = providerConfiguration.replayReasoning;
                 anthropicFallbacks = providerConfiguration.anthropicFallbacks;
                 enabled = providerConfiguration.enabled;
+                sendMaxCompletionTokens = providerConfiguration.sendMaxCompletionTokens;
             }
         }
 
@@ -208,5 +215,11 @@ namespace DiGi.Harness.Classes
         /// </summary>
         [JsonIgnore]
         public bool Enabled => enabled;
+
+        /// <summary>
+        /// Gets a value indicating whether the output limit is sent as <c>max_completion_tokens</c> instead of <c>max_tokens</c> (OpenAI protocol only).
+        /// </summary>
+        [JsonIgnore]
+        public bool SendMaxCompletionTokens => sendMaxCompletionTokens;
     }
 }

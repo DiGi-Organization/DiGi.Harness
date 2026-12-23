@@ -24,9 +24,10 @@ namespace DiGi.Harness
         /// <param name="body">The request body for the provider's protocol.</param>
         /// <param name="func">The handler receiving text and thinking events, or null.</param>
         /// <param name="stopwatch">The stopwatch of the turn, used to stamp events; null stamps zero.</param>
+        /// <param name="action_Usage">Called with the reported or estimated tokens (<see cref="Query.EstimatedUsage(CompletionState?, JsonObject?)"/>) when the request is cancelled, before the cancellation is rethrown, or null. Every other outcome carries its tokens in the result.</param>
         /// <param name="cancellationToken">The token that cancels the request.</param>
         /// <returns>The completion result.</returns>
-        public static async Task<CompletionResult> CompleteAsync(this HttpClient? httpClient, ProviderConfiguration? providerConfiguration, JsonObject? body, Func<HarnessEvent, CancellationToken, Task>? func, Stopwatch? stopwatch, CancellationToken cancellationToken = default)
+        public static async Task<CompletionResult> CompleteAsync(this HttpClient? httpClient, ProviderConfiguration? providerConfiguration, JsonObject? body, Func<HarnessEvent, CancellationToken, Task>? func, Stopwatch? stopwatch, Action<Usage>? action_Usage = null, CancellationToken cancellationToken = default)
         {
             if (httpClient is null || providerConfiguration is null)
             {
@@ -46,6 +47,8 @@ namespace DiGi.Harness
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
             {
+                // The provider may already be reading the request.
+                action_Usage?.Invoke(Query.EstimatedUsage(null, body));
                 throw;
             }
             catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException or IOException)
@@ -138,17 +141,18 @@ namespace DiGi.Harness
                 }
                 catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
                 {
+                    action_Usage?.Invoke(completionState.EstimatedUsage(body));
                     throw;
                 }
                 catch (InvalidDataException)
                 {
                     Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "Harness: the answer of provider {Provider} exceeded the size limit and was dropped.", providerConfiguration.Name ?? string.Empty);
-                    return new CompletionResult(null, StopReason.Undefined, null, ErrorCategory.AnswerTooLong, "The answer of the model was too long and was stopped. Ask for a shorter answer.");
+                    return new CompletionResult(null, StopReason.Undefined, completionState.EstimatedUsage(body), ErrorCategory.AnswerTooLong, "The answer of the model was too long and was stopped. Ask for a shorter answer.");
                 }
                 catch (Exception exception) when (exception is HttpRequestException or IOException or TaskCanceledException)
                 {
                     Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "Harness: stream from provider {Provider} broke off ({Error}).", providerConfiguration.Name ?? string.Empty, exception.GetType().Name);
-                    return new CompletionResult(null, StopReason.Undefined, null, ErrorCategory.Unavailable, "The connection to the model provider dropped while the answer was streaming.");
+                    return new CompletionResult(null, StopReason.Undefined, completionState.EstimatedUsage(body), ErrorCategory.Unavailable, "The connection to the model provider dropped while the answer was streaming.");
                 }
 
                 Usage usage = new(completionState.InputTokens, completionState.OutputTokens, completionState.CacheReadInputTokens, completionState.CacheCreationInputTokens);

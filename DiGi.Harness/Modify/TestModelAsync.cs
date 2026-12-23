@@ -93,7 +93,7 @@ namespace DiGi.Harness
                     ? conversation.ToAnthropic_JsonObject(providerConfiguration, toolDefinitions_Call, systemPrompt, ToolChoice.Auto)
                     : conversation.ToOpenAI_JsonObject(providerConfiguration, toolDefinitions_Call, systemPrompt, ToolChoice.Auto);
 
-                return await httpClient.CompleteAsync(providerConfiguration, body, null, null, cancellationToken).ConfigureAwait(false);
+                return await httpClient.CompleteAsync(providerConfiguration, body, null, null, cancellationToken: cancellationToken).ConfigureAwait(false);
             }
 
             static bool Contains(string? text, IReadOnlyList<string> values)

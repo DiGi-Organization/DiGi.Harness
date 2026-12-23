@@ -27,7 +27,7 @@ namespace DiGi.Harness
         /// <param name="tools">The tools offered to the model, or null for none.</param>
         /// <param name="runOptions">The system prompt and limits, or null for the defaults.</param>
         /// <param name="func">The handler receiving the turn's events, or null.</param>
-        /// <param name="func_Usage">Called with the tokens of every model request, or null. It answers null to go on, or the message the turn is to be stopped with, as when a daily budget is used up: tool calls still waiting then get error results and the turn ends with <see cref="ErrorCategory.DailyLimit"/>. A text answer that needs no further request is kept and ends the turn without an error.</param>
+        /// <param name="func_Usage">Called with the tokens of every model request, or null. A request that was cancelled or broke off is included with the tokens known or estimated so far; the token it is then given is not cancelled. It answers null to go on, or the message the turn is to be stopped with, as when a daily budget is used up: tool calls still waiting then get error results and the turn ends with <see cref="ErrorCategory.DailyLimit"/>. A text answer that needs no further request is kept and ends the turn without an error.</param>
         /// <param name="cancellationToken">The token that cancels the turn.</param>
         /// <returns>The outcome of the turn.</returns>
         public static async Task<TurnResult> RunTurnAsync(
@@ -101,7 +101,22 @@ namespace DiGi.Harness
                         ? conversation.ToAnthropic_JsonObject(providerConfiguration, toolDefinitions, systemPrompt, toolChoice)
                         : conversation.ToOpenAI_JsonObject(providerConfiguration, toolDefinitions, systemPrompt, toolChoice);
 
-                    CompletionResult completionResult = await httpClient.CompleteAsync(providerConfiguration, body, (harnessEvent, cancellationToken_Event) => EmitAsync(harnessEvent), stopwatch, cancellationToken).ConfigureAwait(false);
+                    Usage? usage_Cancelled = null;
+                    CompletionResult completionResult;
+                    try
+                    {
+                        completionResult = await httpClient.CompleteAsync(providerConfiguration, body, (harnessEvent, cancellationToken_Event) => EmitAsync(harnessEvent), stopwatch, x => usage_Cancelled = x, cancellationToken).ConfigureAwait(false);
+                    }
+                    catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+                    {
+                        // The provider bills a stopped answer too.
+                        if (func_Usage is not null && usage_Cancelled is not null)
+                        {
+                            await func_Usage(usage_Cancelled, CancellationToken.None).ConfigureAwait(false);
+                        }
+
+                        throw;
+                    }
 
                     stopReason = completionResult.StopReason;
                     string? message_Stop = null;
@@ -111,12 +126,14 @@ namespace DiGi.Harness
                         outputTokens += usage.OutputTokens;
                         cacheReadInputTokens += usage.CacheReadInputTokens;
                         cacheCreationInputTokens += usage.CacheCreationInputTokens;
-                        await EmitAsync(new UsageEvent(usage, Milliseconds())).ConfigureAwait(false);
 
+                        // Counted before the event is sent: sending throws when the turn is cancelled, and the tokens are spent all the same.
                         if (func_Usage is not null)
                         {
-                            message_Stop = await func_Usage(usage, cancellationToken).ConfigureAwait(false);
+                            message_Stop = await func_Usage(usage, CancellationToken.None).ConfigureAwait(false);
                         }
+
+                        await EmitAsync(new UsageEvent(usage, Milliseconds())).ConfigureAwait(false);
                     }
 
                     if (completionResult.ErrorCategory != ErrorCategory.Undefined || completionResult.Message is null)

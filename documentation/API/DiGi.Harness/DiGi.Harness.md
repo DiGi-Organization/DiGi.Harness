@@ -111,7 +111,7 @@ The stop reason; [Undefined](DiGi.Harness.Enums.md#DiGi.Harness.Enums.StopReason
 
 Builds the body of a streamed OpenAI Chat Completions request \(`POST /chat/completions`\) from a conversation\.
 
-Tool results become `role: tool` messages placed before any user text of the same message. Assistant tool calls carry their input as the `arguments` string. Reasoning is replayed as `reasoning_content` only when [ReplayReasoning](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ProviderConfiguration.ReplayReasoning 'DiGi\.Harness\.Classes\.ProviderConfiguration\.ReplayReasoning') is set (DeepSeek thinking mode with tools needs it; most servers ignore or reject it). Effort goes to `reasoning_effort`; usage is requested with `stream_options.include_usage`.
+Tool results become `role: tool` messages placed before any user text of the same message. Assistant tool calls carry their input as the `arguments` string. Reasoning is replayed as `reasoning_content` only when [ReplayReasoning](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ProviderConfiguration.ReplayReasoning 'DiGi\.Harness\.Classes\.ProviderConfiguration\.ReplayReasoning') is set (DeepSeek thinking mode with tools needs it; most servers ignore or reject it). Effort goes to `reasoning_effort`; usage is requested with `stream_options.include_usage`. The output limit is `max_tokens`, or `max_completion_tokens` when [SendMaxCompletionTokens](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ProviderConfiguration.SendMaxCompletionTokens 'DiGi\.Harness\.Classes\.ProviderConfiguration\.SendMaxCompletionTokens') is set.
 
 ```csharp
 public static System.Text.Json.Nodes.JsonObject? ToOpenAI_JsonObject(this DiGi.Harness.Classes.Conversation? conversation, DiGi.Harness.Classes.ProviderConfiguration? providerConfiguration, System.Collections.Generic.IEnumerable<DiGi.Harness.Classes.ToolDefinition>? toolDefinitions, string? systemPrompt, DiGi.Harness.Enums.ToolChoice toolChoice=DiGi.Harness.Enums.ToolChoice.Undefined);
@@ -442,9 +442,9 @@ The message to append\.
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when the message was appended\.
 
-<a name='DiGi.Harness.Modify.CompleteAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Text.Json.Nodes.JsonObject,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Diagnostics.Stopwatch,System.Threading.CancellationToken)'></a>
+<a name='DiGi.Harness.Modify.CompleteAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Text.Json.Nodes.JsonObject,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Diagnostics.Stopwatch,System.Action_DiGi.Harness.Classes.Usage_,System.Threading.CancellationToken)'></a>
 
-## Modify\.CompleteAsync\(this HttpClient, ProviderConfiguration, JsonObject, Func\<HarnessEvent,CancellationToken,Task\>, Stopwatch, CancellationToken\) Method
+## Modify\.CompleteAsync\(this HttpClient, ProviderConfiguration, JsonObject, Func\<HarnessEvent,CancellationToken,Task\>, Stopwatch, Action\<Usage\>, CancellationToken\) Method
 
 Sends one streamed model request and reads the response to its end, emitting text and thinking events as they arrive\.
 
@@ -453,41 +453,47 @@ Failures are returned, not thrown: no answer (connection failure, timeout, a dro
 The client must not follow redirects: .NET would pass the `x-api-key` header and the conversation on to the other address. A redirect is then a failure status like any other.
 
 ```csharp
-public static System.Threading.Tasks.Task<DiGi.Harness.Classes.CompletionResult> CompleteAsync(this System.Net.Http.HttpClient? httpClient, DiGi.Harness.Classes.ProviderConfiguration? providerConfiguration, System.Text.Json.Nodes.JsonObject? body, System.Func<DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task>? func, System.Diagnostics.Stopwatch? stopwatch, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public static System.Threading.Tasks.Task<DiGi.Harness.Classes.CompletionResult> CompleteAsync(this System.Net.Http.HttpClient? httpClient, DiGi.Harness.Classes.ProviderConfiguration? providerConfiguration, System.Text.Json.Nodes.JsonObject? body, System.Func<DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task>? func, System.Diagnostics.Stopwatch? stopwatch, System.Action<DiGi.Harness.Classes.Usage>? action_Usage=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.Harness.Modify.CompleteAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Text.Json.Nodes.JsonObject,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Diagnostics.Stopwatch,System.Threading.CancellationToken).httpClient'></a>
+<a name='DiGi.Harness.Modify.CompleteAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Text.Json.Nodes.JsonObject,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Diagnostics.Stopwatch,System.Action_DiGi.Harness.Classes.Usage_,System.Threading.CancellationToken).httpClient'></a>
 
 `httpClient` [System\.Net\.Http\.HttpClient](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient 'System\.Net\.Http\.HttpClient')
 
 The HTTP client; its timeout bounds the whole request\.
 
-<a name='DiGi.Harness.Modify.CompleteAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Text.Json.Nodes.JsonObject,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Diagnostics.Stopwatch,System.Threading.CancellationToken).providerConfiguration'></a>
+<a name='DiGi.Harness.Modify.CompleteAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Text.Json.Nodes.JsonObject,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Diagnostics.Stopwatch,System.Action_DiGi.Harness.Classes.Usage_,System.Threading.CancellationToken).providerConfiguration'></a>
 
 `providerConfiguration` [ProviderConfiguration](DiGi.Harness.Classes.md#DiGi.Harness.Classes.ProviderConfiguration 'DiGi\.Harness\.Classes\.ProviderConfiguration')
 
 The provider\.
 
-<a name='DiGi.Harness.Modify.CompleteAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Text.Json.Nodes.JsonObject,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Diagnostics.Stopwatch,System.Threading.CancellationToken).body'></a>
+<a name='DiGi.Harness.Modify.CompleteAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Text.Json.Nodes.JsonObject,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Diagnostics.Stopwatch,System.Action_DiGi.Harness.Classes.Usage_,System.Threading.CancellationToken).body'></a>
 
 `body` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
 
 The request body for the provider's protocol\.
 
-<a name='DiGi.Harness.Modify.CompleteAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Text.Json.Nodes.JsonObject,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Diagnostics.Stopwatch,System.Threading.CancellationToken).func'></a>
+<a name='DiGi.Harness.Modify.CompleteAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Text.Json.Nodes.JsonObject,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Diagnostics.Stopwatch,System.Action_DiGi.Harness.Classes.Usage_,System.Threading.CancellationToken).func'></a>
 
 `func` [System\.Func&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-3 'System\.Func\`3')[HarnessEvent](DiGi.Harness.Classes.md#DiGi.Harness.Classes.HarnessEvent 'DiGi\.Harness\.Classes\.HarnessEvent')[,](https://learn.microsoft.com/en-us/dotnet/api/system.func-3 'System\.Func\`3')[System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')[,](https://learn.microsoft.com/en-us/dotnet/api/system.func-3 'System\.Func\`3')[System\.Threading\.Tasks\.Task](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task 'System\.Threading\.Tasks\.Task')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-3 'System\.Func\`3')
 
 The handler receiving text and thinking events, or null\.
 
-<a name='DiGi.Harness.Modify.CompleteAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Text.Json.Nodes.JsonObject,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Diagnostics.Stopwatch,System.Threading.CancellationToken).stopwatch'></a>
+<a name='DiGi.Harness.Modify.CompleteAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Text.Json.Nodes.JsonObject,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Diagnostics.Stopwatch,System.Action_DiGi.Harness.Classes.Usage_,System.Threading.CancellationToken).stopwatch'></a>
 
 `stopwatch` [System\.Diagnostics\.Stopwatch](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.stopwatch 'System\.Diagnostics\.Stopwatch')
 
 The stopwatch of the turn, used to stamp events; null stamps zero\.
 
-<a name='DiGi.Harness.Modify.CompleteAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Text.Json.Nodes.JsonObject,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Diagnostics.Stopwatch,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.Harness.Modify.CompleteAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Text.Json.Nodes.JsonObject,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Diagnostics.Stopwatch,System.Action_DiGi.Harness.Classes.Usage_,System.Threading.CancellationToken).action_Usage'></a>
+
+`action_Usage` [System\.Action&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.action-1 'System\.Action\`1')[Usage](DiGi.Harness.Classes.md#DiGi.Harness.Classes.Usage 'DiGi\.Harness\.Classes\.Usage')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.action-1 'System\.Action\`1')
+
+Called with the reported or estimated tokens \([EstimatedUsage\(this CompletionState, JsonObject\)](DiGi.Harness.md#DiGi.Harness.Query.EstimatedUsage(thisDiGi.Harness.Classes.CompletionState,System.Text.Json.Nodes.JsonObject) 'DiGi\.Harness\.Query\.EstimatedUsage\(this DiGi\.Harness\.Classes\.CompletionState, System\.Text\.Json\.Nodes\.JsonObject\)')\) when the request is cancelled, before the cancellation is rethrown, or null\. Every other outcome carries its tokens in the result\.
+
+<a name='DiGi.Harness.Modify.CompleteAsync(thisSystem.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Text.Json.Nodes.JsonObject,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Diagnostics.Stopwatch,System.Action_DiGi.Harness.Classes.Usage_,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -603,7 +609,7 @@ The handler receiving the turn's events, or null\.
 
 `func_Usage` [System\.Func&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-3 'System\.Func\`3')[Usage](DiGi.Harness.Classes.md#DiGi.Harness.Classes.Usage 'DiGi\.Harness\.Classes\.Usage')[,](https://learn.microsoft.com/en-us/dotnet/api/system.func-3 'System\.Func\`3')[System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')[,](https://learn.microsoft.com/en-us/dotnet/api/system.func-3 'System\.Func\`3')[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-3 'System\.Func\`3')
 
-Called with the tokens of every model request, or null\. It answers null to go on, or the message the turn is to be stopped with, as when a daily budget is used up: tool calls still waiting then get error results and the turn ends with [DailyLimit](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.DailyLimit 'DiGi\.Harness\.Enums\.ErrorCategory\.DailyLimit')\. A text answer that needs no further request is kept and ends the turn without an error\.
+Called with the tokens of every model request, or null\. A request that was cancelled or broke off is included with the tokens known or estimated so far; the token it is then given is not cancelled\. It answers null to go on, or the message the turn is to be stopped with, as when a daily budget is used up: tool calls still waiting then get error results and the turn ends with [DailyLimit](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.DailyLimit 'DiGi\.Harness\.Enums\.ErrorCategory\.DailyLimit')\. A text answer that needs no further request is kept and ends the turn without an error\.
 
 <a name='DiGi.Harness.Modify.RunTurnAsync(thisDiGi.Harness.Classes.Conversation,System.Net.Http.HttpClient,DiGi.Harness.Classes.ProviderConfiguration,System.Collections.Generic.IEnumerable_DiGi.Harness.Interfaces.ITool_,DiGi.Harness.Classes.RunOptions,System.Func_DiGi.Harness.Classes.HarnessEvent,System.Threading.CancellationToken,System.Threading.Tasks.Task_,System.Func_DiGi.Harness.Classes.Usage,System.Threading.CancellationToken,System.Threading.Tasks.Task_string__,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -815,6 +821,35 @@ The HTTP status, or zero when the error arrived inside a stream\.
 #### Returns
 [ErrorCategory](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory 'DiGi\.Harness\.Enums\.ErrorCategory')  
 [KeyRefused](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.KeyRefused 'DiGi\.Harness\.Enums\.ErrorCategory\.KeyRefused'), [LimitReached](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.LimitReached 'DiGi\.Harness\.Enums\.ErrorCategory\.LimitReached') or [UpstreamFault](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.UpstreamFault 'DiGi\.Harness\.Enums\.ErrorCategory\.UpstreamFault')\.
+
+<a name='DiGi.Harness.Query.EstimatedUsage(thisDiGi.Harness.Classes.CompletionState,System.Text.Json.Nodes.JsonObject)'></a>
+
+## Query\.EstimatedUsage\(this CompletionState, JsonObject\) Method
+
+Estimates the tokens of a model request whose answer did not come to its end, since the provider bills them all the same\.
+
+Counts the provider has already reported are used. The rest is estimated from the length of the request and of the answer so far, at [CharactersPerToken](DiGi.Harness.Constants.md#DiGi.Harness.Constants.Default.CharactersPerToken 'DiGi\.Harness\.Constants\.Default\.CharactersPerToken') characters a token.
+
+```csharp
+public static DiGi.Harness.Classes.Usage EstimatedUsage(this DiGi.Harness.Classes.CompletionState? completionState, System.Text.Json.Nodes.JsonObject? body);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Query.EstimatedUsage(thisDiGi.Harness.Classes.CompletionState,System.Text.Json.Nodes.JsonObject).completionState'></a>
+
+`completionState` [CompletionState](DiGi.Harness.Classes.md#DiGi.Harness.Classes.CompletionState 'DiGi\.Harness\.Classes\.CompletionState')
+
+The answer so far, or null when none had begun\.
+
+<a name='DiGi.Harness.Query.EstimatedUsage(thisDiGi.Harness.Classes.CompletionState,System.Text.Json.Nodes.JsonObject).body'></a>
+
+`body` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The request body\.
+
+#### Returns
+[Usage](DiGi.Harness.Classes.md#DiGi.Harness.Classes.Usage 'DiGi\.Harness\.Classes\.Usage')  
+The reported or estimated usage\.
 
 <a name='DiGi.Harness.Query.Export(thisDiGi.Harness.Classes.Conversation,DiGi.Harness.Enums.ExportMode)'></a>
 

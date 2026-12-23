@@ -30,7 +30,7 @@ namespace DiGi.Harness
             }
 
             // Thinking, effort and fallbacks stay off: a model that does not take one of them refuses the whole request.
-            return new ProviderConfiguration(name, userProvider.DisplayName, userProvider.Protocol, userProvider.BaseUri, model, key, null, userProvider.MaxTokens, null, false, userProvider.ReplayReasoning, false, true);
+            return new ProviderConfiguration(name, userProvider.DisplayName, userProvider.Protocol, userProvider.BaseUri, model, key, null, userProvider.MaxTokens, null, false, userProvider.ReplayReasoning, false, true, userProvider.SendMaxCompletionTokens);
         }
     }
 }
