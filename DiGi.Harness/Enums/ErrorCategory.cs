@@ -74,5 +74,10 @@ namespace DiGi.Harness.Enums
         /// The host itself failed; nothing is known to be wrong at the provider.
         /// </summary>
         HostFault,
+
+        /// <summary>
+        /// The provider refuses this request itself, for example because the conversation is too long for the model or the region is not served; sending it again does not help.
+        /// </summary>
+        RequestRefused,
     }
 }

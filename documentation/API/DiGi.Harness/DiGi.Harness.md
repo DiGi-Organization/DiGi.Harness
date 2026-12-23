@@ -448,7 +448,7 @@ True when the message was appended\.
 
 Sends one streamed model request and reads the response to its end, emitting text and thinking events as they arrive\.
 
-Failures are returned, not thrown: no answer (connection failure, timeout, a dropped stream) is [Unavailable](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.Unavailable 'DiGi\.Harness\.Enums\.ErrorCategory\.Unavailable'); a failure status or an error event inside the stream is [KeyRefused](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.KeyRefused 'DiGi\.Harness\.Enums\.ErrorCategory\.KeyRefused'), [LimitReached](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.LimitReached 'DiGi\.Harness\.Enums\.ErrorCategory\.LimitReached'), [TooManyRequests](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.TooManyRequests 'DiGi\.Harness\.Enums\.ErrorCategory\.TooManyRequests'), [ModelNotFound](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.ModelNotFound 'DiGi\.Harness\.Enums\.ErrorCategory\.ModelNotFound') or otherwise [UpstreamFault](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.UpstreamFault 'DiGi\.Harness\.Enums\.ErrorCategory\.UpstreamFault'); an answer above [MaxAnswerCharacters](DiGi.Harness.Constants.md#DiGi.Harness.Constants.Default.MaxAnswerCharacters 'DiGi\.Harness\.Constants\.Default\.MaxAnswerCharacters') is [AnswerTooLong](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.AnswerTooLong 'DiGi\.Harness\.Enums\.ErrorCategory\.AnswerTooLong') and is dropped. Error messages quote at most a short part of the upstream body, and keys are removed from it ([WithoutKey\(this string, string\)](DiGi.Harness.md#DiGi.Harness.Query.WithoutKey(thisstring,string) 'DiGi\.Harness\.Query\.WithoutKey\(this string, string\)')). Only a requested cancellation is rethrown.
+Failures are returned, not thrown: no answer (connection failure, timeout, a dropped stream) is [Unavailable](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.Unavailable 'DiGi\.Harness\.Enums\.ErrorCategory\.Unavailable'); a failure status or an error event inside the stream is [KeyRefused](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.KeyRefused 'DiGi\.Harness\.Enums\.ErrorCategory\.KeyRefused'), [LimitReached](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.LimitReached 'DiGi\.Harness\.Enums\.ErrorCategory\.LimitReached'), [TooManyRequests](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.TooManyRequests 'DiGi\.Harness\.Enums\.ErrorCategory\.TooManyRequests'), [ModelNotFound](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.ModelNotFound 'DiGi\.Harness\.Enums\.ErrorCategory\.ModelNotFound'), [RequestRefused](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.RequestRefused 'DiGi\.Harness\.Enums\.ErrorCategory\.RequestRefused') or otherwise [UpstreamFault](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.UpstreamFault 'DiGi\.Harness\.Enums\.ErrorCategory\.UpstreamFault'); an answer above [MaxAnswerCharacters](DiGi.Harness.Constants.md#DiGi.Harness.Constants.Default.MaxAnswerCharacters 'DiGi\.Harness\.Constants\.Default\.MaxAnswerCharacters') is [AnswerTooLong](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.AnswerTooLong 'DiGi\.Harness\.Enums\.ErrorCategory\.AnswerTooLong') and is dropped. Error messages quote at most a short part of the upstream body, and keys are removed from it ([WithoutKey\(this string, string\)](DiGi.Harness.md#DiGi.Harness.Query.WithoutKey(thisstring,string) 'DiGi\.Harness\.Query\.WithoutKey\(this string, string\)')). Only a requested cancellation is rethrown.
 
 The client must not follow redirects: .NET would pass the `x-api-key` header and the conversation on to the other address. A redirect is then a failure status like any other.
 
@@ -797,9 +797,11 @@ The number of characters; zero when [completionState](DiGi.Harness.md#DiGi.Harne
 
 ## Query\.ErrorCategory\(this string, int\) Method
 
-Tells a refused key, a used\-up limit and a request to wait apart from the other errors of a model provider\.
+Tells a refused key, a used\-up limit, a request to wait and a refused request apart from the other errors of a model provider\.
 
 The status alone is not enough: Anthropic answers 400 when a spending limit set by the account owner is reached, Google answers 400 for an invalid key, and 403 also means a region or a content rule. The error's text is therefore searched for the providers' own codes and phrases. A status of 500 or more is always [UpstreamFault](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.UpstreamFault 'DiGi\.Harness\.Enums\.ErrorCategory\.UpstreamFault').
+
+Google words every quota alike ("You exceeded your current quota") and sends a short delay even with a daily one, so the name of the quota decides: per minute is a request to wait, per day a used-up limit.
 
 ```csharp
 public static DiGi.Harness.Enums.ErrorCategory ErrorCategory(this string? error, int statusCode);
@@ -820,7 +822,7 @@ The HTTP status, or zero when the error arrived inside a stream\.
 
 #### Returns
 [ErrorCategory](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory 'DiGi\.Harness\.Enums\.ErrorCategory')  
-[KeyRefused](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.KeyRefused 'DiGi\.Harness\.Enums\.ErrorCategory\.KeyRefused'), [LimitReached](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.LimitReached 'DiGi\.Harness\.Enums\.ErrorCategory\.LimitReached'), [TooManyRequests](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.TooManyRequests 'DiGi\.Harness\.Enums\.ErrorCategory\.TooManyRequests'), [ModelNotFound](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.ModelNotFound 'DiGi\.Harness\.Enums\.ErrorCategory\.ModelNotFound') or [UpstreamFault](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.UpstreamFault 'DiGi\.Harness\.Enums\.ErrorCategory\.UpstreamFault')\.
+[KeyRefused](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.KeyRefused 'DiGi\.Harness\.Enums\.ErrorCategory\.KeyRefused'), [LimitReached](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.LimitReached 'DiGi\.Harness\.Enums\.ErrorCategory\.LimitReached'), [TooManyRequests](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.TooManyRequests 'DiGi\.Harness\.Enums\.ErrorCategory\.TooManyRequests'), [ModelNotFound](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.ModelNotFound 'DiGi\.Harness\.Enums\.ErrorCategory\.ModelNotFound'), [RequestRefused](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.RequestRefused 'DiGi\.Harness\.Enums\.ErrorCategory\.RequestRefused') or [UpstreamFault](DiGi.Harness.Enums.md#DiGi.Harness.Enums.ErrorCategory.UpstreamFault 'DiGi\.Harness\.Enums\.ErrorCategory\.UpstreamFault')\.
 
 <a name='DiGi.Harness.Query.EstimatedUsage(thisDiGi.Harness.Classes.CompletionState,System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -1212,6 +1214,27 @@ How many levels of references to resolve\.
 #### Returns
 [System\.Text\.Json\.Nodes\.JsonNode](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonnode 'System\.Text\.Json\.Nodes\.JsonNode')  
 The copied node with references resolved, or null when [jsonNode](DiGi.Harness.md#DiGi.Harness.Query.Resolved(thisSystem.Text.Json.Nodes.JsonNode,System.Text.Json.Nodes.JsonObject,int).jsonNode 'DiGi\.Harness\.Query\.Resolved\(this System\.Text\.Json\.Nodes\.JsonNode, System\.Text\.Json\.Nodes\.JsonObject, int\)\.jsonNode') is null\.
+
+<a name='DiGi.Harness.Query.RetryAfterSeconds(thisstring)'></a>
+
+## Query\.RetryAfterSeconds\(this string\) Method
+
+Reads how long a model provider asks to wait from the body of its error\. Google names the time there \(`"retryDelay": "20s"`\) and sends no `Retry-After` header\.
+
+```csharp
+public static System.Nullable<int> RetryAfterSeconds(this string? error);
+```
+#### Parameters
+
+<a name='DiGi.Harness.Query.RetryAfterSeconds(thisstring).error'></a>
+
+`error` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The error body\.
+
+#### Returns
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')  
+The seconds, rounded up, or null when the body names no time\.
 
 <a name='DiGi.Harness.Query.SummaryLine(thisstring,int)'></a>
 
